@@ -1,0 +1,661 @@
+{
+  "catalogVersion": "1.2.9",
+  "branches": [
+    {
+      "id": "zuozhan",
+      "name": "作戰",
+      "blurb": "普通攻擊與突擊",
+      "primary": [
+        {
+          "id": "yigu",
+          "name": "一鼓作氣",
+          "desc": "提高普通攻擊與突擊戰法傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "buyong",
+          "name": "不勇則死",
+          "desc": "戰鬥拖長後，有機會打出普通攻擊連擊。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "qizheng",
+          "name": "奇正相生",
+          "desc": "謀略武將帶突擊時，強化那段傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "manyong",
+          "name": "蠻勇非勇",
+          "desc": "提高智力。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "shengyi",
+          "name": "勝而益強",
+          "desc": "造成傷害時有機會回復兵力。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        }
+      ],
+      "secondary": [
+        {
+          "id": "shengzhan",
+          "name": "勝戰",
+          "desc": "第二回合無視對方一部分防禦。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "zhirui",
+          "name": "執銳",
+          "desc": "穩定提高造成的傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "wentao",
+          "name": "文韜",
+          "desc": "偏向智力輸出的加成。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "wulue",
+          "name": "武略",
+          "desc": "提高普通攻擊傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "cangdao",
+          "name": "藏刀",
+          "desc": "略降傷害，換突擊更容易發動。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "fenxian",
+          "name": "分險",
+          "desc": "輔助型突擊的加成。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        }
+      ],
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "xushi",
+      "name": "虛實",
+      "blurb": "主動戰法",
+      "primary": [
+        {
+          "id": "mouding",
+          "name": "謀定後動",
+          "desc": "不需準備的主動多等一回合，該次傷害大增。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "houfa",
+          "name": "後發先至",
+          "desc": "縮短需要準備的主動戰法。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "jizhan",
+          "name": "疾戰突圍",
+          "desc": "有機會跳過準備、直接打出。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "yizhi",
+          "name": "以治擊亂",
+          "desc": "打控制中的目標時傷害提高。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "gongqi",
+          "name": "攻其不備",
+          "desc": "通用的主動傷害強化。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "shunying",
+          "name": "順應天時",
+          "desc": "有機會把負面狀態變得更有利。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "damou",
+          "name": "大謀不謀",
+          "desc": "高發動率的主動戰法更容易打滿。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        }
+      ],
+      "secondary": [
+        {
+          "id": "guimou",
+          "name": "鬼謀",
+          "desc": "提高主動戰法傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "miaosuan",
+          "name": "妙算",
+          "desc": "控制生效後有機會追加傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "jiangwei-book",
+          "name": "將威",
+          "desc": "提高會心與奇謀出現率。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "shenji",
+          "name": "神機",
+          "desc": "提高速度，主動更早出手。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "zhanbu",
+          "name": "占卜",
+          "desc": "略為提高一項防禦。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "hebian",
+          "name": "合變",
+          "desc": "略為提高另一項防禦。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        }
+      ],
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "junxing",
+      "name": "軍形",
+      "blurb": "承傷與反擊",
+      "primary": [
+        {
+          "id": "yanzhen",
+          "name": "嚴陣以待",
+          "desc": "開局降低受到的傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "xibing",
+          "name": "惜兵愛民",
+          "desc": "受傷時有機會回復兵力。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "biqi",
+          "name": "避其銳氣",
+          "desc": "主將在開局有機會閃避大量傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "sanli",
+          "name": "三里而還",
+          "desc": "中段回合獲得反擊。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "shoudao",
+          "name": "守而有道",
+          "desc": "降低受到的謀略傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "wuzhan",
+          "name": "無戰而勝",
+          "desc": "受到攻擊時有機會反彈壓力。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        }
+      ],
+      "secondary": [
+        {
+          "id": "shoushi",
+          "name": "守勢",
+          "desc": "前三回合減傷。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "tiejia",
+          "name": "鐵甲",
+          "desc": "降低突擊與普通攻擊造成的傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "jingxin",
+          "name": "靜心",
+          "desc": "降低受到的謀略傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "fangbei",
+          "name": "防備",
+          "desc": "全程略為減傷，適合持久。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "gangrou",
+          "name": "剛柔",
+          "desc": "受到治療時治療量提高。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "yongyi",
+          "name": "勇毅",
+          "desc": "面對特定兵種時減傷更多。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        }
+      ],
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jiubian",
+      "name": "九變",
+      "blurb": "治療與輔助",
+      "primary": [
+        {
+          "id": "lindi",
+          "name": "臨敵不亂",
+          "desc": "有機會解除灼燒、震懾等控制。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "wugong",
+          "name": "無功而勵",
+          "desc": "自己被控制時回復兵力。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "shiruo",
+          "name": "示敵以弱",
+          "desc": "前期少打一點，之後主動更容易發動。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "yuanqi",
+          "name": "援其必攻",
+          "desc": "治療殘血友軍時，額外給減傷。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "fenji",
+          "name": "分而疾戰",
+          "desc": "速度較高時，降低自己受到的傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "youdi",
+          "name": "誘敵之策",
+          "desc": "把敵軍的輸出引到較不痛的位置。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        }
+      ],
+      "secondary": [
+        {
+          "id": "yanxu",
+          "name": "掩虛",
+          "desc": "降低受到的謀略爆發。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "jiuzhu",
+          "name": "救主",
+          "desc": "主將更安全，適配鋒矢一類陣法。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "suzhan",
+          "name": "速戰",
+          "desc": "提高速度。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "baizhan",
+          "name": "百戰",
+          "desc": "自帶主動發動率偏低時更好發動。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "chiyuan",
+          "name": "馳援",
+          "desc": "治療或援護友軍的收益提高。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "lijun",
+          "name": "勵軍",
+          "desc": "隨機提高一名友軍的傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "sanxian",
+          "name": "散仙",
+          "desc": "獲得 6% 規避。",
+          "sourceUrl": "https://forum.gamer.com.tw/C.php?bsn=36815&snA=5254",
+          "status": "已核",
+          "note": "九變小兵書。效果「獲得 6% 規避」見巴哈兵書大全 https://forum.gamer.com.tw/C.php?bsn=36815&snA=5254（2021-11-28）與 sgsdeck https://sgsdeck.com/guides/military-books（2026-10-27）。巴哈文寫僅于吉、張角、左慈、華佗可帶；sgsdeck 未列此限制。"
+        }
+      ],
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "shiji",
+      "name": "始計",
+      "blurb": "續航與屬性",
+      "primary": [
+        {
+          "id": "dongruo",
+          "name": "洞若觀火",
+          "desc": "受到降屬性時有機會免疫。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "leshan",
+          "name": "樂善好施",
+          "desc": "治療有機會大幅提高。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "zhenge",
+          "name": "枕戈坐甲",
+          "desc": "中段回合有機會獲得抵御。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "sanjun",
+          "name": "三軍之眾",
+          "desc": "中段回合獲得急救。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "shenqing",
+          "name": "神清氣淨",
+          "desc": "累積受到控制後，清除我軍一人的負面。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "yingji",
+          "name": "應機立斷",
+          "desc": "每回合第一次傷害提高。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        }
+      ],
+      "secondary": [
+        {
+          "id": "jiuzhan",
+          "name": "久戰",
+          "desc": "獲得少量攻心與倒戈。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "yuanmou",
+          "name": "遠謀",
+          "desc": "提高持續傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "ruili",
+          "name": "銳利",
+          "desc": "略微提高突擊發動率。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "guixin",
+          "name": "歸心",
+          "desc": "略微提高準備戰法發動率。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "chuilian",
+          "name": "錘煉",
+          "desc": "降低受到的持續傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "tongjun",
+          "name": "統軍",
+          "desc": "提高統率。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        }
+      ],
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yongjian",
+      "name": "用間",
+      "blurb": "特化取捨",
+      "primary": [
+        {
+          "id": "shenshi",
+          "name": "審時度勢",
+          "desc": "自己更易受傷，但治療明顯提高。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "bingxing",
+          "name": "兵行詭道",
+          "desc": "第二回合大幅壓低一名敵我的輸出。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "yizhi-bao",
+          "name": "以直報怨",
+          "desc": "被控制時有機會反打兵刃傷害。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "yitui",
+          "name": "以退為進",
+          "desc": "先減傷，之後每回合逐漸更易受傷。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "qianli",
+          "name": "千里疾行",
+          "desc": "大幅降低武力智力，換突擊更容易發動。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "chuqi",
+          "name": "出奇制勝",
+          "desc": "壓低一般傷害，換自帶主動更容易發動。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        }
+      ],
+      "secondary": [
+        {
+          "id": "kaihe",
+          "name": "開闔",
+          "desc": "成功發動主動後，短時間減傷。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "xianzi",
+          "name": "仙姿",
+          "desc": "依魅力提高武力與智力。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "chizhong",
+          "name": "持重",
+          "desc": "中後段免疫混亂。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "jingzhun",
+          "name": "精準",
+          "desc": "第二、三回合獲得必中。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "shanzhan",
+          "name": "善戰",
+          "desc": "每次造成傷害後，傷害略微提高，可疊加。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        },
+        {
+          "id": "fenli",
+          "name": "分利",
+          "desc": "受到兵刃或謀略傷害後，分別提高統率或智力。",
+          "sourceUrl": "",
+          "status": "已核",
+          "note": ""
+        }
+      ],
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    }
+  ]
+}

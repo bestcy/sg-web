@@ -1,0 +1,798 @@
+{
+ "_note": "實測校準錨點集。來源: user 遊戲實測 / 社群拆解。引擎旋鈕以此為準, 新增實測往這裡記。",
+ "damage_formula": {
+  "source": "櫻謀詭計實測+菜頭模型 (agy研究 2026-07-02)",
+  "anchors": [
+   {
+    "troop": 10000,
+    "diff": 0,
+    "coef": 1,
+    "morale": 100,
+    "dmg": 476
+   },
+   {
+    "troop": 10000,
+    "diff": 200,
+    "coef": 1,
+    "morale": 100,
+    "dmg": 764
+   },
+   {
+    "troop": 10000,
+    "diff": "大負值",
+    "coef": 1,
+    "morale": 100,
+    "dmg": 90
+   },
+   {
+    "troop": 10000,
+    "diff": 0,
+    "coef": 1,
+    "morale": 90,
+    "dmg": 430
+   }
+  ],
+  "fitted": {
+   "DMG_A": 4.76,
+   "DMG_B": 1.44,
+   "DMG_FLOOR": 0.9
+  }
+ },
+ "morale": {
+  "source": "user 實戰報截圖 2026-07-02",
+  "anchors": [
+   {
+    "morale": 99.2,
+    "dmg_mod": "-0.56%"
+   },
+   {
+    "morale": 110.4,
+    "dmg_mod": "不變(>100封頂)"
+   }
+  ],
+  "fitted": "0.007×(100-m), m clamp 100 — 與引擎 moraleMult 分毫不差"
+ },
+ "stat_scale": {
+  "source": "巴哈/NGA 社群拆解 (agy研究)",
+  "anchors": [
+   {
+    "stat": 300,
+    "base": "40%",
+    "actual": "62.86%",
+    "tactic": "暫避其鋒"
+   }
+  ],
+  "fitted": "SCALE(v)=1+(v-100)/350"
+ },
+ "hubaoqi_caochun": {
+  "source": "user 遊戲實測 2026-07-02",
+  "desc": "虎豹騎: 曹純統領時, 突擊發動率額外提升, 受武力影響",
+  "anchors": [
+   {
+    "force": 373.83,
+    "extra": "4.46%"
+   },
+   {
+    "force": 145.78,
+    "extra": "0.63%"
+   },
+   {
+    "force": 123.78,
+    "extra": "0.53%"
+   }
+  ],
+  "fitted": "二次曲線 extra% ≈ force² × 3.2e-5 (高點誤差0.3%, 低點±8%, _est 待更多樣本)",
+  "rejected_fits": "線性過原點(高點差2.8x)/線性(v-100)(不一致)"
+ },
+ "rate_scale": {
+  "source": "user 遊戲實測(太平道法, 張角) 2026-07-02",
+  "desc": "「受智力影響」的『發動機率』類縮放(rateup/chargeup 的 scale), 與傷害/增減益類的全域 SCALE(stat_scale, 1+(v-100)/350, 450翻倍) 是不同的獨立常數 —— 發動率縮放曲線更平緩, 智力需到 484.6 才翻倍(對比 SCALE 只要450)。",
+  "formula": "額外發動率 = 基礎加成 × (1 + (智力eff − 100) × RATE_SCALE_C), RATE_SCALE_C = 0.0026",
+  "fit_method": "user 6 組獨立實測點反解 c, 一致到小數第6位(c=0.002598), 本檔僅記錄可覆核的具體錨點; 其餘樣本的原始(智力,加成)數對未留檔, 僅保留反解出的常數與下列可驗證錨點。",
+  "anchors": [
+   {
+    "intel": 426.57,
+    "desc": "太平道法(6%→12%準備戰法發動率, 12%基礎)在智力426.57時的總加成",
+    "predicted_total": 0.2219,
+    "note": "12%×(1+(426.57-100)×0.0026)=12%×1.849≈22.19%, 與實測一致(容差<1%)"
+   },
+   {
+    "intel": 383.75,
+    "extra_observed": "3.17%",
+    "predicted": "4.43%",
+    "outlier": true,
+    "note": "預測4.43%不符實測3.17%, 疑似該次條件不同(如當時基礎加成非6%/12%滿級, 或另有其他加成疊加), 未採用此點參與擬合"
+   }
+  ],
+  "fitted": "RATE_SCALE_C = 0.0026 (智力484.6時發動率加成翻倍, 對比全域 SCALE 的 450 翻倍點, 曲線更平緩)",
+  "used_by": [
+   "太平道法(rateup, self/nativeOnly)",
+   "chargeup(未有實測前共用同常數, 假設同曲線, 見 engine.js/sgz.py 註解)"
+  ]
+ },
+ "wounded_pool": {
+  "source": "user 遊戲實測/機制說明 2026-07-03",
+  "desc": "傷兵機制: 受到的傷害按回合轉化為 可救援(傷兵,治療只能回復這部分) vs 陣亡(不可救援)。治療上限=累積傷兵池。",
+  "rates": [
+   {
+    "rounds": "1-3",
+    "recoverable": 0.9
+   },
+   {
+    "rounds": "4-6",
+    "recoverable": 0.8
+   },
+   {
+    "rounds": "7-8",
+    "recoverable": 0.675,
+    "note": "約65~70%取中值"
+   }
+  ]
+ },
+ "crit": {
+  "source": "user 確認+更正 2026-07-03",
+  "desc": "會心/奇謀 觸發=傷害+100%。戰報顏色: 紅色=正常傷害, 橘色=爆擊(先前誤記紅字=會心已更正)。"
+ },
+ "battle_report_20260703": {
+  "source": "user 詳細戰報截圖×3(戰法/兵書/裝備頁籤)+威謀靡亢官方卡 2026-07-03",
+  "confirmed": [
+   "特技 平衡=+3×4維(flat) 精確吻合",
+   "特技 剛體=受謀略-3%+受兵刃-3% 吻合",
+   "特技 迅疾=速度+8(flat)",
+   "特技 雄烈=破陣",
+   "特技 長健=全隊急救",
+   "青囊書=雙特技(長健+回元) 雙特技模型吻合",
+   "兵書 統軍=統率+20(flat)",
+   "兵書 將威=奇謀+2.5%+會心+2.5%",
+   "兵書 鬼謀=主動戰法傷害增加",
+   "兵書 錘煉=受持續性狀態傷害減少",
+   "會心/奇謀為累加屬性: 郭嘉4.5+2.5=7.00%/關羽8+2.5=10.50% 加法精確",
+   "緣分 五謀臣=三人奇謀+4.5%+先攻",
+   "緣分/戰法 五虎上將=全隊武+10統+10+關羽會心+8%",
+   "準備型主動在準備階段標[預備] 與我們prep模型吻合",
+   "特技/兵書/緣分皆在準備階段結算 順序模型吻合"
+  ],
+  "new_facts_moved": "部分已由批18/19消化, 其餘見 battle_report_round_20260703"
+ },
+ "troop_camp": {
+  "source": "user 槍兵營建築卡截圖 2026-07-03",
+  "desc": "兵種營建築三合一: 每級+0.25%該兵種造成傷害(滿級推定+2.5%) + 全屬性+4(戰報實錄弓兵營) + Lv10啟動兵種戰法(槍兵營→破軍「戰鬥第3回合我軍單體...」/盾兵營→守禦, 全文待補)",
+  "pending": "五營Lv10特殊戰法全文 + 滿級傷害%確認",
+  "_resolved_batch34": "五營Lv10戰法全數查證落地(agy+grok雙查證): 槍兵營→破軍(第3回合隨機單體破陣狀態1回合)/盾兵營→守禦(第5回合恢復群體2人兵力, 治療率100%~126%查證有出入)/弓兵營→齊射(駐守迎戰首回合全體發動, 隨機打擊敵1-2目標)/騎兵營→疾馳(首回合全體速度+20, 信度較低未經user截圖驗證)/器械營→負重(純大地圖速度, 無戰鬥內效果)。已落地為tactics_parsed.json五個net-new條目(cat/src=BUILDING), 但僅資料落地——引擎無城建等級/兵種判斷的attach機制,無法實際套用到模擬, 詳見engine_limitations.md第29節結構性缺口說明。",
+  "_resolved_batch36": "批36: 引擎已接上兵種營等級→戰鬥的資料通路, 解除批34遺留的結構性缺口。隊伍配置新增campLv(0~10, 預設0=不啟用), 每級+0.25%該兵種造成傷害(走amp原語, 全隊每人皆吃), Lv10額外從fight()隨機挑隊上1人attach對應兵種戰法(破軍/守禦/齊射/疾馳; 器械負重因無戰鬥效果不attach)。全屬性+4(既有CAMP常數)維持全域無條件套用不變, 未依等級動態化(與本批新增的另外兩支各自獨立, 非本批範圍)。詳見engine_limitations.md第29節更新版說明。",
+  "_resolved_batch138": "批138(user權威說明2026-07-29, 逐字):「盾10級-2.5%每級0.25%減傷 10級額外多第五回合恢復我方群體(2人)一定兵力 / 騎10級移動速度不影響戰鬥 10級額外戰鬥首回合速度+20(準備階段戰法區) / 槍10級+2.5%每級0.25%傷害 10級額外多第三回合我軍單體獲得破陣一回合 / 弓10級+10全屬性(素質) 10級額外多駐守時首回合我軍全體對敵方額外傷害1~2次(傷害很低100~200)」——四兵種分流正式落地, 取代批36『全兵種套用同一支+0.25%造成傷害amp』的錯誤假設(當時只查證到槍兵營一種即概化到四兵種通用)。逐項變更: (1) 盾: amp改為mitig(受到傷害-0.25%/級, 非造成傷害+0.25%/級)——解決camp_dmg_direction_question(見open_questions_NOT_resolved_this_batch同key, 該問題本批解決)。(2) 槍: 維持amp不變, 四兵種中唯一與舊實作相同者。(3) 弓: 新增全屬性+1/級(Lv10=+10), 取代舊有全域CAMP=4常數的無條件套用, 見下方_resolved_batch138_camp4_reconciliation。(4) 騎/器: 移除舊實作誤套用的amp(器械原本也一併誤套用, 一併修正), 戰鬥中無效果。四筆Lv10附贈戰法(破軍/守禦/齊射/疾馳)逐一核對user今日描述, 結論全數吻合現行本文/實作(槍『第三回合我軍單體獲得破陣一回合』=破軍/盾『第五回合恢復我方群體(2人)兵力』=守禦/騎『戰鬥首回合速度+20』=疾馳/弓『駐守時首回合全體對敵方額外傷害1~2次(100~200低傷)』=齊射, 齊射coef=0.3實測用拒馬弓三名真實成員驗證落於104.0~171.2, 落在user描述區間內), 無需修改tactics_parsed.json任何一筆。雙引擎(engine.js CAMP_PCT_PER_LV/CAMP_STAT_PER_LV, sgz.py同名snake_case)對稱實作, demo()斷言#424-431, lint 0違規/selftest 206/206(含R41 parity)。影響評估與法正錨點精算見_resolved_batch138_fazheng_impact。",
+  "_resolved_batch138_camp4_reconciliation": "CAMP=4常數(全兵種全域無條件平加)溯源結果: git blame追至批4+5(commit b163ff6, 2026-07-02), 遠早於campLv機制存在(批36, commit a9da34e, 2026-07-07, 晚了31個批次)——當時屬性管線首次確立『(基礎+加點+賽季flat)×適性 → +城建20 → ×陣營1.10 → +兵種營CAMP4(新)』, 依據單一戰報截圖『弓兵營全屬性提升了4』, 但截圖未記錄當時的兵種營等級, 且該常數自始就是『全兵種、任何等級皆無條件套用+4』的粗略近似(那時甚至還沒有campLv這個概念可供區分)。批36引入campLv機制後, 這個舊CAMP=4從未真正與campLv整合(全域套用行為維持不變), 是遺留自campLv機制存在前年代的技術債, 與batch36新增的另兩支(amp%/Lv10戰法)三合一並列卻邏輯不自洽(唯獨這支不受等級門檻約束)。本批user給出的『Lv10=+10』是首次有明確等級脈絡的精確數字, 且『每級+1』與『Lv10=+10』完全自洽(10×1=10), 信度遠高於缺乏等級脈絡的舊+4孤例, 予以取代——採用CAMP_STAT_PER_LV=1(僅弓兵種+campLv>0時套用), 移除全兵種無條件套用的舊CAMP常數。實務影響: campLv=0的所有既有對局(含docs/league.js聯賽模擬, 該檔從未傳campLv參數故恆為0)過去『免費』拿到的+4全屬性(不分兵種)現已移除——由於舊值對戰鬥雙方一律等額套用(攻防雙方皆同樣拿到+4, 不分兵種), 對相對勝率的影響經N=300/N=500批量對照實測後確認幅度輕微(Δ勝率多數<5pp, 見scratchpad/b138_impact_*.txt), 但屬全庫基線變動, 需留意docs/data/ratings.json/docs/ladder_report.html於下次重新生成聯賽資料時會反映此差異(本批未觸碰這兩個檔案本身)。",
+  "_resolved_batch138_fazheng_impact": "批137 pierce_dmg_20260729.baijiduomou_anchors.anchor_fazheng錨點(法正, 唯一減傷成分已知的乾淨樣本)用真實damage()管線重新精算: (a) apples-to-apples驗證(目標同為盾兵種, 僅mitig來源不同——手動push_add(mitig,0.025) vs campLv=10自動貢獻)——兩者傷害預測逐位元精確相同(940.1664, diff=0.00000000), 證明本批camp mitig機制已正確接線進真實傷害管線, 非僅文字修正(見demo()斷言#431)。(b) 該錨點原始『predicted_with_known_mitig=1106.08/residual=5.14%』是用『目標同兵種弓v弓(counterMult=1.0中性)』的簡化假設手算, 未計入陳宮(攻擊方)若真實兵種為弓、法正(防禦方)真實兵種為盾時, 應套用counter_mult(弓,盾)=0.85(『盾克弓』, 見COUNTER表)——若計入此項(陳宮弓v法正盾, campLv=10自動mitig=0.025, 其餘條件不變), 預測值降為940.17, 對比實測1052, 殘差從『+5.14%高估』反轉為『-10.63%低估』, 且量級擴大而非縮小——修法方向本身正確且已驗證接線無誤, 但『可能吃掉5.1%缺口』的假說未成立, 反而在納入正確的兵種克制項後暴露出更大的殘差, 支持open_questions.residual_5pct_gap原有結論(DMG_A/DMG_B常數精度問題)仍待更多不同智力值錨點才能判定, 本批不擅自調整。陳宮於此戰是否真實為弓兵種未經screenshot直接確認(僅為batch137驗證腳本沿用其S級適性的合理預設), 此為新增不確定性來源, 一併記錄供user日後裁決。"
+ },
+ "battle_report_round_20260703": {
+  "source": "user 回合戰報×3+累世立名官方卡 2026-07-03",
+  "confirmed": [
+   "偽報實測=逐條「暫時失效」(忠誠/剛毅/武力增加/統率增加/速度增加/智力增加, 連平衡+3都掛起顯示-3回退)——與批18 suspend不刪除實作完全一致 ✓",
+   "虛弱=攻擊傷害歸零(「本次攻擊造成的傷害減少了710」→目標損失0, 官方卡「無法造成傷害」)——amp -1.0 建模正確 ✓",
+   "衝陣=首回合首次傷害追加 proc ✓",
+   "機率效果落空會記log(「因機率沒有生效」)",
+   "倒戈/急救 滿血時恢復0(上限) ✓"
+  ],
+  "new_facts": [
+   "累世立名官方卡: 主動S/50%發動/準備1回合/敵全體3人 兵刃63→126% + 灼燒2回合38→76%受智力; 主將時全隊統率+40→80可疊加持續3回合(LV1→LV10)",
+   "偽報疊加規則:「身上已存在同等或更強的偽報效果」→不覆蓋(同名強度比較)",
+   "警戒(N)=次數型減傷(機鑑先識, -75.35%受屬性影響, 用一次消一層)——與抵禦同族的 counted-charge 家族",
+   "輸出減益疊加有 -90% 上限(荀彧 -50%疊到-90.00%封頂)",
+   "急救=機率性觸發, 恢復量可變(259固定值/546不同場景)——公式待更多樣本",
+   "善戰兵書=每回合+0.5%造成傷害 爬坡疊加(記錄累計7.00%)",
+   "一鼓作氣兵書=突擊傷害+6%一次性[預備]",
+   "陷陣營兵種戰法附帶急救"
+  ],
+  "_resolved_batch34": {
+   "警戒懸案": "已釐清: grok查證機鑑先識原文確認公式40%×SCALE(智力)cap100%正確, -72.98%樣本反推施放者戰內智力約389(非卡面456), 差異來自智力取值來源不同(戰內buff/裝備 vs 裸面板), 非公式錯誤; 另發現block消耗缺少『傷害超過最大兵力6%』門檻條件, 已記錄於engine_limitations.md第30節(多數中高傷害場景影響有限, 不修改engine)。",
+   "善戰兵書": "已查證+落地: 四週年鏖戰季新增用間系兵書, root data/bingshu.json缺此條目, 已在bingshu_parsed.json新增(stack, stackPer=cast, per=0.005, max=8), 見engine_limitations.md第32節。"
+  }
+ },
+ "heal_firstaid_20260704": {
+  "_src": "user遊戲截圖: 陷陣營官方卡+兩份詳細戰報(回合一)",
+  "official_card_xianzhenying": "將盾兵進階為無往不利的陷陣營: 我軍全體武力,統率提高22點, 戰鬥前3回合獲得急救狀態, 受到傷害時有40%機率獲得治療(治療率60%, 受智力影響); 若高順統領, 則治療觸發機率和治療率將額外受統率影響 [兵種/S/100%/我軍群體3人] — 現行建模逐項吻合, 僅高順條件未建",
+  "uncapped_sample": {
+   "healer_intel": 379.02,
+   "heal_rate": 0.6,
+   "healed": 546,
+   "context": "夏侯惇被連打718+244+221後急救觸發(前兩次因機率沒生效), 恢復546(8331) — 公式值未觸傷兵池上限"
+  },
+  "capped_sample": {
+   "healer_intel": 385,
+   "damage": 189,
+   "healed": 170,
+   "note": "普攻189→急救恢復170=189×0.9整, 回合1-3傷兵率90%精確證實+治療上限=傷兵池上限生效; 公式值(~546量級)>170被截斷"
+  },
+  "user_note": "普攻傷害的恢復如設計(封頂於傷兵); 非普攻傷害官方數值本身充滿變數 — 模擬器對戰法傷害急救量不必追求精確, 傷兵池封頂語意對即可",
+  "side_validations": [
+   "靈動抵禦(1)消層文字與block語意逐字一致: 損失0→效果已消失→目前總次數0",
+   "援其必攻受傷降低加法疊加: -6%→-16%→-28%; 12+1.25=13.25%",
+   "倒戈滿血恢復0(溢出語意)",
+   "善戰+0.5%/次累加3.50→6.50%再證",
+   "文武雙全武力+30",
+   "挫銳分勢虛弱可因機率不生效(效果級機率判定)"
+  ],
+  "formula_hypothesis": {
+   "observed": "546 = 1.44×379.02 (誤差0.2%); 封頂樣本 2.4×385×0.6=554>170 亦相容",
+   "hypo_a": "治療量 = 2.4 × 施放者屬性 × 治療率 (治療率0.6時 = 1.44×屬性)",
+   "hypo_b": "治療量 = 1.44 × 屬性 (與治療率無關)——與hypo_a在治療率=60%時不可區分",
+   "engine_current": "coef×SCALE(智力)×施放者兵力×0.10 → 同情境~863, 高估~58%, 且形狀錯(不應依賴兵力)",
+   "needed": "一筆「治療率≠60%」的未封頂治療實測(如刮骨療毒/青囊/合軍聚眾)即可裁決兩假說",
+   "note": "1.44 與傷害公式屬性斜率1.44完全一致, 暗示治療與傷害共用屬性項係數"
+  }
+ },
+ "heal_formula_resolved_20260704": {
+  "_src": "user 10張戰報+青囊官方卡(華佗智力284/荀彧456/周劭502)",
+  "formula": "【v2修正】治療量 = 治療率 × 施放者準備階段兵力 × 0.06 × SCALE(智力); K=506作廢(=0.06×8433的巧合摺疊, battle1施放者兵力恰好~8400)",
+  "fits": [
+   {
+    "src": "陷陣營60%",
+    "intel": 379.02,
+    "heal": 546,
+    "K": 506.3
+   },
+   {
+    "src": "青囊96%",
+    "intel": 284,
+    "heal": 742,
+    "K": 506.6,
+    "note": "同場3次全部742, 治療無隨機方差(deterministic, 與傷害的±4%不同)"
+   },
+   {
+    "src": "三軍之眾25%",
+    "intel": 502,
+    "heal": 286,
+    "K": 532.4,
+    "note": "+5%偏差, 疑戰內智力buff或兵書等級"
+   },
+   {
+    "src": "刮骨療毒256%",
+    "intel": 284,
+    "heal": 1758,
+    "K": 450.1,
+    "note": "-11%, 主動直療型基底疑略異, 方向已對, 待更多樣本"
+   }
+  ],
+  "capped_samples": "189→170/179→161/675→607/577→519/380→342 全部=傷害×0.9整, 傷兵池封頂再五證",
+  "side_findings": {
+   "daoge": "倒戈(刀出如霆)=造成傷害×28.57%(2/7?), 三樣本精確: 329→94/147→42/133→38 — 屬dealtDamage比例治療, 非屬性公式",
+   "qingnang_card": "青囊官方卡: 指揮S/100%/戰鬥前4回合我軍群體2人獲得40統率(受智力影響)+急救(每次受傷50%機率, 治療率96%受智力影響) — 現行建模需核對rate0.5/until4/統率段",
+   "xianzhen_gaoshun": "user口述: 陷陣營高順自帶時=60%+智力+統率雙scale",
+   "guagu_type": "user口述: 刮骨=直接施放即恢復型(主動直療), 治療率256%+智力",
+   "rateup_ramp": "陷陣突襲逐回合: +20.14%→+22.94%(遞增證實stackPer方向), 藏刀+3%固定, 虎豹騎+9.40%(force²公式相容)",
+   "cap90": "減益-90%封頂再證(48.59×2→90.00)",
+   "jingjie_puzzle": "警戒-72.98%@荀彧456: 若0.4×SCALE應=80.7%, 反推智力382——疑施放者非荀彧或未含buff, 待查"
+  },
+  "engine_action": "批33: heal want改 506×coef×SCALE(智力), 移除troop×0.10基底; 倒戈改dealtDamage比例; 青囊卡面同步",
+  "troop_theory_refuted": "user提出治療率或與兵力掛勾(10000兵→單次600): 決定性反證=華佗青囊同場治貂蟬(進場8070)與治自己(~8760)均742, 兵力掛勾預測應不同; 掛施放者兵力預測841差13%; K=506差0.1%。user的「小兵力秒回滿」觀感來自封頂端(傷兵池=受傷×90%, 確實與受傷量掛勾), 非公式端。終極驗證實驗: 同施放者不同兵力兩場, K=506預測治療量不變。",
+  "diaochan_entry_troop": 8070,
+  "v2_evidence": {
+   "huatuo2": "華佗2(智力228/兵力9600/青囊96%)治療755×2次: 新公式755.2誤差0.03%; K=506預測663差14%; 且智力228治療量>智力284(742), 純智力模型單調性被打破",
+   "prep_lock": "華佗1當下兵力8611~8781變動但同場治療恆742 → 兵力在準備階段鎖定(亦解釋治療無方差)",
+   "back_solved": "反解各施放者所需進場兵力: 華佗1=8443/陷陣營施放者=8439/周劭=8874 全部落合理區間",
+   "credit": "user先提出兵力掛勾直覺(10000兵→600), 對照實驗(同治療率不同兵力智力)由user設計提供",
+   "open": "刮骨療毒(主動直療)需兵力7502 vs 同施放者青囊反推8443, -11%衝突未解——主動型或用施放當下兵力/另有係數; 待華佗1進場兵力確認+更多主動治療樣本"
+  },
+  "battle3_20260704": {
+   "_src": "user第4批戰報(馬超vs貂蟬曹操隊, 滿編9600, 貂蟬開場8580)",
+   "caochuan_ofdamage": "草船借箭急救=受到傷害×35.5%(施放者統率280), 7樣本比例全等(813→289/515→183/380→135/384→136/114→40/348→123/106→37) — ofDamage比例型, 原文28%受統率影響, 35.5/28=1.268的縮放關係待更多統率樣本 【2026-07-07作廢註記: 此35.5%樣本歸屬無法查證(該場有兩攜帶者), user裁決放棄, 曲線擬合不採用此點】",
+   "guagu_resolved": "刮骨1758=傷兵池耗盡的池底值非公式值(user證實) → -11%疑點消除, 公式v2全治療類型通用",
+   "liyue": "離月直療68%/貂蟬智力397/開場8580: 曹操622×2+陸遜627(prep鎖定再證); v2預測647殘差-3~4%(疑戰內智力浮動)",
+   "misc": "妖氣heal=45(兩場皆45); 久戰倒戈恢復4(係數遠小於刀出如霆28.57%); 臨危救主實錄: 許攸恢復208+受謀略傷降18.68%(-90%cap又證); 破綻(傲睨王侯)每層全屬性-4.98%可疊3; 魅月/離月受傷降低7.36%/25.32%逐層",
+   "_resolved_batch34": {
+    "妖氣": "已查證: root data/equips.json已有正確原文(普攻後回復10%兵力,治療率10%,無屬性縮放)。兩場皆回45與v2治療公式(0.06×準備兵力×SCALE(intel))在prep兵力約7500、無scale時推算吻合(SCALE=1因無屬性影響), equips_parsed.json現行coef=0.1建模正確, 無需修正,僅_note文字可再補充此驗證結果(非必要, 現有近似揭露已誠實標註heal通道固有的『只補最殘一人』『非普攻後即時觸發』雙重近似)。",
+    "久戰": "已修正: 原bingshu_parsed.json誤用amp(自身增傷+3%, 方向性錯誤), 改為lifesteal(val=0.03, 造成傷害時按3%回復兵力, 兵刃謀略皆適用), 與戰報實測(133傷害→回復4)精確吻合, 見engine_limitations.md第33節。",
+    "臨危救主": "已查證+修正: grok取得完整社群共識機制(rate 25%→50%受速度影響/heal 42.5%→85%受武力智力較高者影響/mitig 6%→12%受速度影響可疊加), 取代批25 R18保守估計值,見tactic_corrections.json「臨危救主」條目。user戰報實錄(208恢復/18.68%減傷)反推許攸所需準備兵力僅3252, 明顯偏低不合理, 判定為noisy樣本不採用, 改採信grok查證的官方社群數值。",
+    "破綻(傲睨王侯)": "已查證: user實錄每層-4.98%可疊3層, 反推SCALE(智力)≈1.66(智力≈331)屬合理範圍。但真實機制是『每次普攻觸發1個破綻, 15個破綻分佈敵軍各自累積疊層』,引擎缺乏『每敵方目標各自疊層+疊層綁定普攻事件』原語, 現況維持ramp-avg固定均值-15%近似不變(未套用智力scale, 已知與實錄有落差), 見tactic_corrections.json「傲睨王侯」條目與engine_limitations.md 6.7節同類限制。",
+    "魅月/離月受傷降低": "已查證: 魅月並非獨立戰法/特技, 是離月本身第②段(減傷疊層)的遊戲UI分段顯示標籤, 非缺卡。單層7.36%用純智力SCALE(397)×3%=5.55%低估24%, 改用SCALE(智力)×SCALE(魅力)複合相乘=7.53%與實錄誤差僅2.3%高度吻合, 但引擎scale欄位不支援雙屬性複合, 現況維持scale:intel單屬性近似, 見tactic_corrections.json「離月」條目與engine_limitations.md第31節。滿疊25.32%對疊層數的反推不乾淨(additive/multiplicative皆無整數層吻合), 樣本不足以裁決, 誠實保留現況。"
+   }
+  },
+  "caochuan_command_experiment": {
+   "_src": "user兩張白字標統率戰報(506.18/237.65)",
+   "_status": "曲線已定(2026-07-07)",
+   "formula": "草船急救比例 = 27.16% × (1+(統率-100)/266.3); 候選取整 27%/263",
+   "samples_high": "統率506.18(皇甫嵩): 643→442/905→621/123→83/365→250 = 67.5~68.7%",
+   "samples_low": "統率237.65: 595→245/609→251 = 41.2%",
+   "laws": [
+    "350與375曲線雙雙排除——「受統率影響」比例類效果為第三條獨立曲線(D≈266)",
+    "比例prep鎖定(同場多次恆定)"
+   ],
+   "open": "已結案(2026-07-07): 舊場35.5%樣本作廢(user無法回查該戰報, 疑為另一低統率攜帶者所施, 放棄考證)。曲線以兩張白字標註場為準: 27.16%×(1+(統率-100)/266.3)。",
+   "bonus": "一鼓作氣實測=突擊戰法傷害+12%真實生效(原揭露稱無原語); 藏刀=突擊傷害-5%+發動率+3% — 需chargeOnly amp旗標(批40)"
+  }
+ },
+ "status_scale_375_20260704": {
+  "_src": "user 機鑑先識警戒六點實測(荀彧, 準備階段智力478.84~389.72)",
+  "formula": "警戒減傷 = 40% × (1+(準備階段智力-100)/375), 上限80%(=基礎×2)",
+  "fits": [
+   [
+    486.69,
+    "80cap"
+   ],
+   [
+    478.84,
+    "80cap"
+   ],
+   [
+    439.38,
+    76.2
+   ],
+   [
+    432.18,
+    75.43
+   ],
+   [
+    417.46,
+    73.86
+   ],
+   [
+    394.88,
+    71.45
+   ],
+   [
+    389.72,
+    70.9
+   ]
+  ],
+  "exactness": "六點全部小數點後兩位精確吻合; 舊-72.98%樣本反解智力408自洽",
+  "laws": [
+   "狀態效果屬性曲線除數375, 與傷害/治療的350並存(治療用375差2%, 用350差0.03%)",
+   "數值鎖定準備階段: 裝備(出奇馬)在戰法計算前生效算入, 開戰後智力變動不影響(與heal prep鎖定同慣例第二次獨立確認)",
+   "上限=基礎值×2 慣例(40→80), 疑為受屬性影響類的通用封頂律"
+  ],
+  "open": "其他「受智力影響」狀態效果(減傷/增傷/機率)是否都走375曲線+2x封頂——待更多樣本"
+ },
+ "aoni_wanghou_20260707": {
+  "_src": "user官方卡+兩場白字標智力戰報(許攸328.36/428.14)",
+  "official_card": "傲睨王侯(指揮S/100%/Lv10): 戰鬥中發現15個敵軍破綻分布全體敵軍, 敵軍目標受普攻時觸發1個破綻, 該目標降3%武智統速(受智力影響)可疊加; 單目標破綻全觸發→1回合虛弱+受傷提高15%(受智力影響)持續2回合; 場上所有破綻觸發後→敵軍群體2人武智統速降20%(受智力影響)",
+  "formula": "破綻每層 = 3% × (1+(智力-100)/385); 兩點獨立解D=384.9/384.5, 兩位小數精確",
+  "samples": [
+   [
+    328.36,
+    4.78
+   ],
+   [
+    428.14,
+    5.56
+   ],
+   [
+    "舊樣本4.98%",
+    "反解智力353.9相容"
+   ]
+  ],
+  "laws": [
+   "第五條曲線D=385(≠狀態375≠傷害350)——「受智力影響」除數逐效果獨立設計, scaleDiv欄位正確架構",
+   "prep鎖定再證(同場多層恆定%)"
+  ],
+  "misc": "解煩衛(馬超)治療許攸765; 肉身鐵壁-30%受傷; -90%cap再現; 破釜沉舟嘲諷/無雙連擊實錄",
+  "curve_merge_hypothesis": "破綻兩點解D=384.9/384.5(±0.2)與速度發動率常數0.0026(=1/384.615)幾乎重合——嫌疑: 破綻曲線=RATE_SCALE同族D=384.615, 「385」或為巧合分立。驗證法: 一筆智力差距大(如<250或>500)的破綻%樣本即可分辨385 vs 384.6(該區間兩者差>0.01%)。現行scaleDiv:385不動(兩點範圍內等價)。"
+ },
+ "shierqice_20260707": {
+  "_src": "user官方卡+兩場白字標智力戰報(荀攸407.54/452.85)",
+  "official_card": "十二奇策(主動S/45%/Lv10): 移除敵軍群體(1-2人)增益, 提高我軍全體1回合6%主動戰法發動機率(受智力影響), 並使其下次發動主動戰法後對敵軍單體造成謀略傷害(傷害率102%, 受智力影響)",
+  "rate_boost_samples": [
+   [
+    407.54,
+    11.51
+   ],
+   [
+    452.85,
+    11.83
+   ]
+  ],
+  "fit_status": "已破案(2026-07-08): 加成 = 6% × (1+(智力-100)/335)。user七點齊發全收斂D=335.1±0.15(第六條曲線)",
+  "hypotheses": "已結案(假說a勝出)",
+  "side_validations": [
+   "奪魂挾魄: 自身全屬性+67.45/敵方-67.45對稱(智力474.99時)——對稱偷取=真實遊戲行為, 批24雁行陣組合表達方向獲證",
+   "挫銳分勢虛弱: 「本次攻擊造成的傷害減少了250」→損失0——虛弱=傷害全額歸零(amp:-1)逐數字驗證",
+   "愈戰愈勇順勢: 每層全屬性+9.47",
+   "迴響兵書: 發動率+1.50%固定"
+  ],
+  "rate_boost_samples_v2": [
+   [
+    420.09,
+    11.73
+   ],
+   [
+    444.85,
+    12.18
+   ],
+   [
+    401.74,
+    11.4
+   ],
+   [
+    415.6,
+    11.65
+   ],
+   [
+    421.23,
+    11.75
+   ],
+   [
+    433.9,
+    11.98
+   ],
+   [
+    448.02,
+    12.23
+   ]
+  ],
+  "outlier_resolved": "舊樣本407.54→11.51完美吻合D=335; 452.85→11.83離群=假說(a)證實(愈戰愈勇順勢浮動, 生效瞬間智力反解425.5非白字值)——教訓: 白字標註需取加成生效瞬間的面板值"
+ },
+ "baima_yicong_20260708": {
+  "_src": "user實測: 公孫瓚統領白馬義從(Lv1戰法, 公孫瓚平常沒人練故無高速樣本)",
+  "samples": [
+   [
+    133.78,
+    5.64
+   ],
+   [
+    209.78,
+    6.42
+   ],
+   "速度→%"
+  ],
+  "fit": "兩點解 base(Lv1)=5.293%/D=515.8; 捨入±0.005下D∈[495,540], D=500(base 5.27)亦相容; 已知曲線335/350/375/384.6全排除→「受速度影響」疑似獨立曲線族(~500-516)",
+  "needed": "白馬義從卡面全文(Lv1基值%可釘base)或更寬速度距樣本; base確定後D單點可解",
+  "note": "此即批44「白馬義從缺數值錨點」的填坑起步; 資料層落地待base確認(現行維持揭露)",
+  "additive_resolution": "user加法定律下: 斜率0.01026%/速點(等級無關), Lv1基值5.293%; Lv10=2×基值假設下等價scaleDiv=1032; 「疑似新曲線D~516」實為Lv1基值除出來的假象——D本就非跨等級不變量, 斜率才是"
+ },
+ "level_additive_law_20260708": {
+  "_src": "user經驗定律(2026-07-08)",
+  "law": "顯示值 = 戰法等級基值(隨LV1~10變) + 屬性加成(不隨LV變)——加法分解, 「受XX影響」斜率與等級無關",
+  "implications": [
+   "卡面印的%=屬性100時的值(既有Lv10擬合全部相容)",
+   "引擎只模擬滿級→現行乘法scaleDiv在Lv10數學等價, 零改動",
+   "跨等級換算解鎖: 低等級實測樣本可推滿級(斜率不變, 基值按等級表換)"
+  ],
+  "first_application": "白馬義從: Lv1兩點→斜率0.01026%/速度點+Lv1基值5.293%; 若×2慣例Lv10基值10.59%(乘法等價形scaleDiv=1032), 待卡面或Lv10樣本驗證後落地"
+ },
+ "turn_order_validated_20260711": {
+  "_src": "user權威規則(2026-07-11)+引擎code核對",
+  "rule": "出手順序: (1)先攻/遇襲三檔抵消 eff_first=(先攻?1:0)-(遇襲?1:0); 雙方都先攻→抵消; 對方先攻但我方鐵騎施遇襲→該敵first+ambush同存→eff_first=0抵消; (2)抵消後按當前速度; (3)每回合根據當前速度獨立重排(戰中速度變動即時反映); (4)同速隨機",
+  "engine_status": "sgz.py:4137-4140/engine.js對應段 已完全符合(在for rnd迴圈內, eff_first三檔+eff(speed)當前值+shuffle); 屬引擎結構層首條經user規則驗證確認正確的機制",
+  "note": "引擎結構層驗證起點。其餘待驗: 階段時序(準備/回合開始結束結算點)/效果結算先後/±4%浮動真偽/隨機目標分布"
+ },
+ "dot_duration_timing_20260711": {
+  "_src": "user權威規則(2026-07-11)",
+  "rule": "DoT跟隨被上狀態的人: 輪到該單位行動時才結算它的DoT(非回合末全體); 先DoT再行動(DoT致死則不行動); 持續N回合=該單位自己動N次(非全局回合); 傷兵按當回合率",
+  "engine_status": "已重構(80ef784後): tick拆dot_settle(行動前)/decay_durations(行動後), fight()逐單位行動輪結算, 移除全局回合末tick與22處+1補償; 灼燒[100,3]→[100,100,100,0]驗證正好3個自己行動輪",
+  "attribution": "DoT隊+6.7~8.7pp(舊全局tick的race會少算DoT持續, 修正後DoT時序正確), 低DoT隊~0",
+  "待user確認邊角": "settle(密計誅逆閾值爆發)/stack(逐回合buff放大計數)仍走全局回合cadence非逐單位, tac_cd的cd+1保留(自參照); 是否也要改逐單位待user裁決"
+ },
+ "status_stacking_rule_20260711": {
+  "_src": "user規則+準備階段戰報(陷陣營/金丹秘術)",
+  "rule": "具名狀態分兩類: (1)唯一狀態(急救/休整/警戒等)——再施加會覆蓋舊的, 同單位只存在一個實例(陷陣營+青囊不疊雙倍急救); (2)可共存狀態(反擊/攻心/倒戈)——多個獨立實例並存全部生效",
+  "engine_current_findings": {
+   "counter反擊": "engine現為單一欄位 u.counter={...}(engine.js:3059), 再施加會覆蓋——與規則(反擊可共存)不符, 應改多實例清單",
+   "lifesteal倒戈攻心": "engine用addbonus(lifesteal)加總多實例(engine.js:1055), 等同共存疊加——與規則(可共存)大致相符",
+   "急救reactive-heal": "多個when.on:damaged效果各自獨立觸發(共存)——與規則(急救唯一, 覆蓋)不符, 應改唯一狀態(同名覆蓋/刷新)"
+  },
+  "action": "待時序工人(改engine.js中)完工後, 開狀態疊加語意批: (a)counter改多實例清單可共存; (b)急救/休整/警戒等具名唯一狀態同名覆蓋; 需一個「具名狀態」註冊表區分唯一vs可共存。驗收: 雙急救來源只一個實例/雙反擊都生效",
+  "_resolved_20260712": "狀態疊加語意對齊批已完工(雙引擎sgz.py/docs/engine.js對稱): 建NAMED_STATUS註冊表(急救/休整=unique, 反擊/攻心/倒戈=multi已確認; 警戒/抵禦/先攻/遇襲/虛弱/計窮/繳械/震懾/混亂/洞察/嘲諷/灼燒/中毒/潰逃=pending待user逐一裁決, 現況維持不變只記錄觀察)。(a)反擊: u.counter單欄位→u.counters清單, upsert_named_status()以(狀態名,來源id)為鍵——同來源重複施加只刷新, 不同來源各自並存, hit()逐筆結算。(b)急救: Unit建構時掃描戰法/兵書/裝備三路反應式heal候選, 唯一化裁決(tie-break: 裝備>兵書>戰法, 後蒐集者覆蓋前者——此為實作顯式假設, 非user另有明文, 供覆核)寫入suppressed_named_status, on_hit反應式消費端跳過已覆蓋者。休整(regen): 同upsert邏輯, 固定鍵\"休整\"全場至多1筆。(c)來源追蹤: 反擊/休整實例皆帶src_name/status_name(擴充_eqNm/新增_bsNm涵蓋全部裝備/兵書效果, 非僅原本的when限定效果)。lint新增R36(NAMED_STATUS結構退化防線, 對稱R20 capability drift慣例)。驗收全過: sgz.py demo() 227號測試+選jsscratchpad/smoke_status_stacking.js+對局歸因(counter_team NEW比OLD +8.5pp(py)/+7.2pp(js), heal_team NEW比OLD -8.9pp(py)/-5.2pp(js), control_team零影響)。待user確認: pending清單14項狀態的unique/multi歸類, 及急救tie-break優先序政策(裝備>兵書>戰法)是否符合遊戲實際行為。"
+ },
+ "status_stacking_detail_20260712": {
+  "_src": "user權威規則(2026-07-12)",
+  "rules": {
+   "警戒": "累積(accumulate): 新施加的次數加總。如折衝施加2次→+2次。",
+   "抵禦": "刷新(refresh)覆蓋; 例外: 當處於「嚴密」狀態(赴湯蹈火戰法)時→改累積(accumulate)。",
+   "灼燒中毒潰逃DoT": "刷新(refresh): 新的DoT覆蓋舊的, 唯一(非共存)。前批把DoT當共存清單是錯的, 應改refresh。",
+   "急救": "覆蓋+回退(overwrite-with-fallback): 新施加覆蓋當前生效值(倍率/rate用最新來源), 但每個來源各自追蹤持續時間。例: 陷陣營給急救3回合(1-3), 第1回合草船急救覆蓋(生效變草船); 草船時間到但陷陣營時間還在→急救不消失, 倍率回退成陷陣營。所有來源都到期才消失。前批的「唯一dedup丟棄舊來源」不對, 應保留各來源duration供回退。",
+   "反擊": "多實例共存(前批已對)。",
+   "攻心倒戈": "addbonus加總共存(前批已對)。",
+   "抵禦_精修": "抵禦: 有剩餘次數時新施加不補不刷(身上1次時折衝給2不會刷成2, 保持1); 僅歸零(0次)才能重新施加新來源的次數; 嚴密狀態(赴湯蹈火)時改累積(add)。即「無剩餘才套用, 有剩餘則忽略新的; 嚴密例外累積」。",
+   "先攻遇襲洞察嘲諷虛弱": "跟控制類(繳械/計窮等)同: 唯一 + 同等或更強擋新(見control_status_rule_20260712)。"
+  },
+  "correction_needed": "前批623afc4: (1)DoT改refresh(非共存清單) (2)急救改覆蓋+回退(非簡單dedup丟棄) (3)警戒accumulate (4)抵禦refresh+嚴密時accumulate。急救suppression來源優先序作廢, 改「最新覆蓋+到期回退」。"
+ },
+ "control_status_rule_20260712": {
+  "_src": "user規則+戰報(高櫓連營/監統震軍繳械)",
+  "rule": "控制類「不動作」狀態(繳械/計窮/震懾/混亂等)=唯一, 且「同等或更強」擋新: 目標已有該控制且現有同等或更強→新施加失效(不覆蓋不疊加), 戰報顯示「身上已存在同等或更強的【狀態】效果」。新的更強才覆蓋。(同偽報same-or-stronger族)",
+  "battle_log": "我方戰報也需顯示相同訊息「身上已存在同等或更強的【狀態】效果」(戰報UI批用)。另戰報實例: 監統震軍機變「繳械狀態增加1回合」=extendDur延長現有控制(獨立機制, 待extendDur原語)。",
+  "evidence": "戰報: 左慈已有繳械, 再施加顯示「身上已存在同等或更強的繳械效果」; 高櫓連營對重複角色施加繳械同款"
+ },
+ "cuifeng_curve_20260714": {
+  "_src": "user遊戲實測校準(2026-07-14)",
+  "tactic": "摧鋒斷刃",
+  "user_quote": "遊戲內武力超過300就幾乎單次降低45% 330以上都是單次50%(最高) 兩下就能疊滿 上限90%",
+  "desc": "本文「若目標武力低於自身，使其造成傷害降低10%→20%（受武力影響），持續1回合」——滿級基值0.20(force=100), 乘法SCALE(f)=1+(f-100)/D, 以user錨點「330恰觸單次封頂0.50」反解D",
+  "fit": "0.20×(1+(330-100)/D)=0.50 → 1+230/D=2.5 → D=230/1.5≈153.33",
+  "verify": {
+   "force_100": "0.20(滿級基值, 卡面基準, 未受force影響前的原始值)",
+   "force_300": "0.20×(1+200/153.33)≈0.4609(≈46%, 貼合user「幾乎45%」, 容差內)",
+   "force_330": "0.20×(1+230/153.33)≈0.4999(≈50%, user「單次50%(最高)」, capVal:0.5於此區間開始封頂)"
+  },
+  "params": {
+   "base": 0.2,
+   "scale": "force",
+   "scaleDiv": 153.33,
+   "capVal": 0.5
+  },
+  "stacking": "同源可疊加(maxStack:3, 非同src刷新)——每次hitsRepeat命中且ifStatCompare成立即新增一層, 每層各自capVal=0.5封頂; 總封頂90%為全域規則(見dmg_reduction_cap_20260714), 非本效果專屬stackCap, 兩層即達2×0.45~0.5≈0.9~1.0再被全域clamp收斂至0.9, 精確對應user「兩下就能疊滿 上限90%」",
+  "correction_20260714b": "user二次更正: 發動率rate維持0.45不變(user自己先前口誤「35%」已撤回, 45%才是權威值); 此曲線僅涉及amp效果段(dealtDown/造成傷害降低), 與rate/coef(0.66, 傷害率33%→66%)無關, 三者互相獨立"
+ },
+ "dmg_reduction_cap_20260714": {
+  "_src": "user權威規則(2026-07-14)",
+  "user_quote": "減低我方傷(軍民那些) 降低對方傷害(如催鋒) 上限都是90%",
+  "rule": "全域雙族90%上限, 非單一戰法專屬欄位: (1)「受到傷害降低」族(mitig正值加總, 如惜兵愛民/軍民系減傷)——防禦方最終減傷比例封頂90%, 輸出至少保留10%; (2)「造成傷害降低」族(amp負值加總/dealtDown, 如摧鋒斷刃)——攻擊方輸出降低比例封頂90%, 同樣輸出至少保留10%。",
+  "engine_status": "兩族機制在damage()結算端本已是「加總後clamp」的全域慣例(非per-effect stackCap): amp側(1+max(-0.9,totalAmp))批22已存在且有實測佐證(見battle_report_round_20260703「輸出減益疊加有-90%上限(荀彧-50%疊到-90.00%封頂)」+本檔多處cap90側證); mitig側(max(0.1,1-mit))同款上限機制原碼本已存在, 批67新增self-check顯式覆核(sgz.py demo() 新增測試)+補上本錨點關聯注解, 非新增邏輯。摧鋒斷刃的單次instance cap(0.50)走capVal(效果級, 曲線觀測值, 見cuifeng_curve_20260714), 與此處『加總後90%上限』是兩個不同層級的封頂, 互不取代: capVal限制『單一次命中的量級』, 本規則限制『所有來源加總後的最終結算比例』。",
+  "linked": "cuifeng_curve_20260714(單次capVal=0.50, 疊加多次後受本錨點90%全域上限收斂)"
+ },
+ "haozhao_dot_20260714": {
+  "_src": "user遊戲實測校準(2026-07-14), 郝昭金城湯池灼燒五點戰報逐字記錄",
+  "tactic": "金城湯池",
+  "user_quote": "郝昭智力396.47 敵智395.22 灼燒321 / 郝昭396.47 敵智313.96(受到謀略-2.5%) 灼燒391 / 郝昭464.47 敵智313.96(受謀-2.5%) 灼燒471 / 郝昭464.47 敵智395.22 灼燒381 / 郝昭464.47 敵智219.03(受謀-2.5%) 灼燒603",
+  "raw_points": [
+   {
+    "haozhao_intel": 396.47,
+    "enemy_intel": 395.22,
+    "debuff_-2.5%": false,
+    "burn_dmg": 321
+   },
+   {
+    "haozhao_intel": 396.47,
+    "enemy_intel": 313.96,
+    "debuff_-2.5%": true,
+    "burn_dmg": 391
+   },
+   {
+    "haozhao_intel": 464.47,
+    "enemy_intel": 313.96,
+    "debuff_-2.5%": true,
+    "burn_dmg": 471
+   },
+   {
+    "haozhao_intel": 464.47,
+    "enemy_intel": 395.22,
+    "debuff_-2.5%": false,
+    "burn_dmg": 381
+   },
+   {
+    "haozhao_intel": 464.47,
+    "enemy_intel": 219.03,
+    "debuff_-2.5%": true,
+    "burn_dmg": 603
+   }
+  ],
+  "regression": {
+   "method": "還原-2.5%受謀後(debuff點採raw/0.975)最小平方法, single_hit = intercept + slope×(haozhao_intel − enemy_intel)",
+   "fitted": {
+    "slope": 1.2368,
+    "intercept": 305.12,
+    "max_abs_error_pct": 4.47
+   },
+   "troop_fit": {
+    "formula": "sqrt(troop) = (intercept/slope) × (DMG_B/DMG_A)",
+    "value": 5569.7,
+    "note": "與DMG_A=4.76/DMG_B=1.44(damage_formula錨點既有擬合值)代入, intercept/slope之比不受coef×counterMult×moraleMult這個共同乘法前係數影響(該係數同時乘在intercept與slope上, 取比值時自動消去), 故troop可獨立於coef/counterMult precisely反解, 與郝昭當時中盤兵力量級(~5500上下)吻合, 合理。"
+   }
+  },
+  "double_count_decisive_test": {
+   "desc": "取兩點「敵智相同」的組合(313.96, 點2/點3), 比較郝昭智力396.47→464.47時灼燒傷害的比值——敵智相同故def項不變, 且兩點debuff同樣是-2.5%故debuff因子在比值中自動抵消, 比值只反映「施放者智力變動」這一個變數的純效應, 不需要知道coef/counterMult/裝備加成等其他未知乘法因子的精確值(它們同為common factor, 取比值時抵消)。",
+   "pair": "點2(396.47→391)/點3(464.47→471), 皆敵智313.96且皆受謀-2.5%",
+   "real_ratio": 1.205,
+   "pure_formula_predicted_ratio": 1.207,
+   "pure_formula_error_pct": 0.16,
+   "batch60_double_scale_predicted_ratio": 1.333,
+   "batch60_double_scale_error_pct": 10.7,
+   "conclusion": "純atk-def公式(kind決定屬性, 無額外scale倍率)預測1.207, 與實測1.205幾乎完全吻合(誤差0.16%); 若疊加批60的dotCoef×=scaleOf(caster,\"intel\")額外倍率, 預測值飆升至1.333, 偏離實測10.7%, 明顯過高。這是批60雙重計算bug的決定性反證——kind本身已經內建「受智力影響」(atk=施放者智力/def=目標智力), scale再乘一次同屬性的scaleOf()等於重複套用兩次。"
+  },
+  "secondary_ratio_check": {
+   "desc": "點1/點4(敵智同為395.22, 皆無debuff)理論上也應消去def與debuff因子, 但Δ(施放智−敵智)絕對值很小(1.25/69.25), 對單次戰報數值的顯示捨入/RNG抖動遠更敏感, 故此組殘差較大, 僅供參考不作為決定性判定依據。",
+   "pair": "點1(396.47→321)/點4(464.47→381), 皆敵智395.22且皆無debuff",
+   "real_ratio": 1.187,
+   "pure_formula_predicted_ratio": 1.274,
+   "pure_formula_error_pct": 7.36,
+   "note": "誤差偏大但方向正確(高智力傷害更高), 判定為小Δ區間對單筆戰報顯示捨入/其餘微小隨機因子(如damage()結算中與atk-def無關的其餘乘法項)較敏感, 不影響decisive_test的結論(該組Δ較大, 訊噪比更好)。"
+  },
+  "coef_decomposition": {
+   "desc": "嘗試把回歸slope拆解回「金城湯池實際資料coef × 兵種克制counterMult × 士氣moraleMult」三項乘積, 檢查能否對上引擎既有的三個離散counterMult候選值{0.85, 1.0, 1.15}。",
+   "Q": "slope / DMG_B = 1.2368 / 1.44 = 0.859(= coef × counterMult × moraleMult 的合計乘數)",
+   "jincheng_tangchi_coef": 0.72,
+   "counterMult_needed": 1.193,
+   "honest_gap": "0.859/0.72=1.193, 不精確等於引擎counterMult三個離散值{0.85,1.0,1.15}中的任何一個(最接近1.15, 殘差約3.7%)。如實記錄此落差, 不強行湊數——推測可能來自user帳號當時實際配備的裝備/兵書/陣法/其他被動加成(本次重建只用了「裸戰法coef+troop+kind」三個引擎旋鈕, 未嘗試重現user完整build), 不影響本錨點的核心結論(kind/scale雙重計算判定), 因為decisive_test的比值法完全不依賴coef/counterMult的precise數值(共同乘法因子在比值中抵消)。",
+   "rule": "本欄位刻意保留「湊不出來」的誠實記錄(user裁決: 湊不出Q時如實回報, 不硬湊), 供未來若有更多實測樣本時重新檢視。"
+  },
+  "conclusion_rule": "「受X屬性影響」語意的唯一載體是k===\"dot\"效果的kind(或fallback t.kind)——決定damage()的atk/def要讀施放者/目標的哪一項屬性(kind===\"intel\"→atk=智力/def=智力, 否則→atk=武力/def=統率), atk−def的差值本身就是「受X屬性影響」的完整數學表達。不應再疊加任何額外的scale/scaleOf(同屬性)倍率——那是對同一件事reduce兩次。此定則不只適用金城湯池, 同時適用未來所有DoT類效果(灼燒/中毒/水攻/沙暴/潰逃/叛逃等全部具名持續傷害狀態)。批68已據此撤銷批60在engine.js/sgz.py k===\"dot\"分支新增的e.scale/scaleOf()接線, 並清空docs/data/tactics_parsed.json全庫37筆(35筆有scale欄位+2筆本就無scale的對照組)dot段的scale/scaleDiv欄位, 順帶核對每一筆的kind是否真對應本文屬性(5筆不符已一併修正, 見各段_note)。",
+  "linked": "engine.js/sgz.py k===\"dot\"分支批68註解(撤銷批60 e.scale接線); docs/data/tactics_parsed.json 金城湯池 effects[1]._note(kind:phys→intel修正); sgz.py demo() #270a(單跳差公式驗證)/#301+(本錨點五點迴歸重建)"
+ },
+ "status_stacking_lifesteal_same_tactic_20260722": {
+  "_src": "user裁決(2026-07-22), 酒池肉林戰報觀察「倒戈4%→24%一直疊」後裁定",
+  "tactic": "酒池肉林",
+  "user_quote": "同個戰法的倒戈不會疊加",
+  "rule": "補充status_stacking_detail_20260712/NAMED_STATUS「倒戈」multi(可共存)定則: multi語意描述的是『跨戰法』多實例共存(不同戰法/兵書/裝備各自的lifesteal效果各自獨立並存, 這條不變), 但『同一個戰法內部』的倒戈本身不會因為回合推進而疊加——本文「每回合使我軍男性武將獲得...4%倒戈...可疊加...」中的『可疊加』只修飾同段落的武力(force, 隨回合遞增), 不修飾倒戈; 倒戈是每回合都重新授予的固定滿級值(4%), 非逐回合累加。",
+  "engine_status": "engine.js/sgz.py k===\"lifesteal\"分支的去重鍵是[\"攻心倒戈\", e](效果物件本身參考/id(e)), 不是src戰法名——若同一戰法的資料層誤建多個各自帶不同val的lifesteal effect物件(如酒池肉林批M曾建的R1..R8共8段, val 0.04..0.32), 引擎會將這8個物件視為8個互不相干的獨立來源, 全部並存加總(hit()逐筆結算), 導致同一戰法內部倒戈疊加到144%——這不是引擎bug, 而是『同一戰法不應該產生多個lifesteal效果物件』這件事本身需要在資料層(tactics_parsed.json)遵守, 引擎的multi(可共存)語意設計初衷是給『跨戰法』場景用的。批100修法: 酒池肉林lifesteal收斂為單一effect物件(val:0.04, when:{rounds:[1]}, dur:99), 天然不存在『多物件互不去重』的疊加空間。",
+  "linked": "docs/data/tactics_parsed.json 酒池肉林 effects lifesteal段_note(批100); engine.js/sgz.py NAMED_STATUS[\"倒戈\"]/[\"攻心\"]表項(status_stacking_detail_20260712原始定則, 本錨點為其資料層落地補充, 非取代); sgz.py demo() #382(批100驗證)"
+ },
+ "quanjian_stack_20260724": {
+  "_src": "user實測(2026-07-24), 權僭九鼎(SP董卓自帶)疊層戰報——進場後統率563.12時觀察單次疊層增量",
+  "tactic": "權僭九鼎",
+  "user_decisions": [
+   "同時增加: 每次受療的50%擲骰=單次擲骰, 過骰則統率+智力兩維同漲(過去兩維各自獨立擲=錯)",
+   "曲線錨: scaleDiv改518.1(rateScale同曲線同錨_est, 未獨立驗證機率縮放曲線)",
+   "準備階段鎖定: 因為是指揮戰法, 所以加多少/多容易觸發在準備階段就定好, 不隨疊層/戰中buff重算"
+  ],
+  "sample": {
+   "cmd_at_prep": 563.12,
+   "per_layer_increment_each_stat": 9.47,
+   "n_points": 1,
+   "note": "單點錨(非多點迴歸), 統率/智力兩維觀察值相同(9.47/9.47), 支持「兩維同漲同scale」的裁決"
+  },
+  "derivation": "單次擲骰過骰時單維增量 = perStack(5) × scale(cmd_at_prep) = 5 × scale(563.12) = 9.47 → scale(563.12) = 1.894 → 代入標準曲線1+(v-100)/D: 1.894 = 1+(563.12-100)/D → D = 463.12/0.894 = 518.1",
+  "comparison_to_old_default": "全域SCALE預設除數350: scale(563.12,350) = 1+463.12/350 = 2.3232 → 單維增量 = 5×2.3232 = 11.62, 較實測9.47偏高約22.7%(≈23%)——確認舊預設除數350對本效果不適用, 需效果級scaleDiv:518.1覆蓋。",
+  "prep_lock_bug_before_fix": "批113修復前, 統率/智力段各自是獨立effect物件、各自獨立lockedScaleOf鎖定(見engine.js/sgz.py舊版locked_scale_of「首次實際觸發時鎖定」語意)——on:\"healed\"是隨機時點才首次觸發的反應式事件, 兩個獨立效果物件的『首次觸發』時間點可能不同步, 若一方先觸發(其自身+5點統率的buff已生效), 另一方稍後才首次觸發並鎖定, 就會讀到已被前者墊高的統率, 兩維鎖定值不一致——此為裁決3所指「不隨疊層/戰中buff重算」要求解決的實際bug根源(而非簡單的『每次都重算導致線性遞增疊乘』, 增量本身用locked_scale_of鎖定後在單一效果內部確實不會複利遞增, 真正的偏差來源是『兩個獨立效果物件各自鎖定時機不同步』, 見tactics_parsed.json權僭九鼎effects[1]._note技術細節全文)。",
+  "fix": "engine.js/sgz.py新增e.scaleAtPrep通用旗標+lockedRateScaleOf/locked_rate_scale_of(對稱既有lockedScaleOf/locked_scale_of但鎖rateScaleOf機率縮放)+warmPrepScaleLocks/warm_prep_scale_locks(fight()主迴圈開戰準備階段結束/回合迴圈開始前主動預熱鎖定, 不等待反應式效果的隨機首次觸發時點), 使增量與發動機率皆在開戰準備階段一次性定案。統率/智力兩維合併為單一effect物件(e.stats:[\"command\",\"intel\"], 對稱既有k==\"stealStat\"+e.stats), 單一次擲骰+單一份lockedScaleOf鎖定值天然保證兩維層數與鎖定值恆一致, 徹底消除「兩個獨立效果物件各自鎖定」的不同步根源(而非只是『各自鎖定但湊巧同步』的權宜修補)。",
+  "scope": "scaleDiv/rateScaleDiv:518.1+scaleAtPrep:true僅套用於本疊層效果(tactics_parsed.json權僭九鼎effects[1]), 不涉及effects[0](敵軍受治療時12%轉移段, when.who:\"enemy\"方向, 獨立事件+獨立機制)——錨點樣本只觀察到疊層段的9.47/層, 未涵蓋effects[0], 該段沿用批112既有現狀(scaleDiv預設350/rate:0.5無scaleAtPrep)不變, 待user未來若有effects[0]專屬樣本再裁決是否比照擴大e.scaleAtPrep通用原語的適用範圍。",
+  "linked": "docs/data/tactics_parsed.json 權僭九鼎 effects[1]._note(批113全文)/engine.js/sgz.py lockedRateScaleOf+warmPrepScaleLocks(locked_rate_scale_of/warm_prep_scale_locks)定義處+k==\"stat\"&&e.stackKey分支e.stats路由/lint_tactics.py PER_KIND_FIELDS[\"stat\"][\"stats\"]+KNOWN_EFFECT_FIELDS[\"scaleAtPrep\"]登記; sgz.py demo() #395(a單擲雙漲統計/b增量恆定零複利/c錨點驗算/d prep後戰中統率暴漲counterfactual)"
+ },
+ "pierce_dmg_20260729": {
+  "_src": "user遊戲實測(2026-07-29), 陳宮百計多謀六發戰報質疑1378過高, 逐輪補正三次後user最終定案",
+  "user_final_ruling": "「破陣只針對素質(謀略=智力 兵刃=統帥)帶來的減傷 不是無視陣法或指揮技能的減傷」——破陣/無視防禦僅無視atk-def公式本身的def項(統率/智力屬性), 不無視mitig(陣法/指揮技/兵書/控制debuff等其餘減傷來源, 這些應正常生效)。",
+  "engine_fix": "docs/engine.js damage()與sgz.py damage()的forcePierce/force_pierce參數: def(deff)=0維持不變(語意正確), 移除mit強制歸零分支——mit此後恆按正常公式計算(dst.addbonus(\"mitig\",...)*(1-min(1,src.addbonus(\"pierce\")))), 不再受forcePierce影響。批137落地, 雙引擎對稱。影響全庫6筆戰法: 百計多謀(top-level forcePierce)/十面埋伏・圍師必闕・威謀靡亢・獅子奮迅(effect-level e.pierce=true, dot段)/蕭芷(docs/data/douwei.json, 英雄命世都尉, top-level+4段extraHits皆forcePierce)——逐一核對本文措辭皆為「無視防禦」或「無視統率(和)智力」, 無一處聲稱「無視全部減傷」, 與def-only語意一致, 無需per-tactic例外。",
+  "baijiduomou_anchors": {
+   "desc": "陳宮百計多謀(coef 1.4, kind=intel, forcePierce), 三筆同session不同目標實測, 用於驗證修法方向(mit是否該保留)。攻其不備(+10%易傷, 綠色兵書)經monotonicity檢驗(法正troop 4001>馬岱troop 3921但若套用攻其不備會導致法正反推base<馬岱, 隱含DMG_A<0, 不可能)+user依戰報行序裁決確認: 不適用於百計多謀這種戰法觸發傷害(僅適用普通攻擊)。",
+   "anchor_fazheng": {
+    "target": "法正",
+    "chen_gong_intel": 353.63,
+    "chen_gong_troop": 4001,
+    "actual_dmg": 1052,
+    "known_mitig": "盾兵營10級 -2.5%傷害(唯一已知來源, user確認)",
+    "our_formula_base_before_coef": 810.32,
+    "predicted_with_known_mitig": 1106.08,
+    "residual_overestimate_pct": 5.14,
+    "note": "已知減傷成分最乾淨的一筆(僅2.5%, 無其他未知項)——修後仍殘留+5.14%高估, 單一樣本不足以判定是否為DMG_A/DMG_B常數偏差或其他未知因素, 見open_questions.residual_5pct_gap"
+   },
+   "anchor_madai": {
+    "target": "馬岱",
+    "chen_gong_intel": 353.63,
+    "chen_gong_troop": 3921,
+    "actual_dmg": 1010,
+    "known_mitig": null,
+    "our_formula_base_before_coef": 807.29,
+    "implied_total_mitig_if_backsolved_pct": 10.64,
+    "note": "減傷組成未知(不是SP關羽分而疾戰7.16%, 那是SP關羽自身的兵書, 與馬岱無關)——user僅表示「剛好有馬岱減傷」, 無法拆解精確來源, 僅供旁證(方向與法正一致: 實測<純mit=0預測, 支持mit不應被forcePierce清零), 不當精確錨點使用"
+   },
+   "anchor_ganning": {
+    "target": "甘寧",
+    "chen_gong_intel": 311.67,
+    "chen_gong_troop": 2697,
+    "actual_dmg": 486,
+    "known_mitig": null,
+    "our_formula_base_before_coef": 696,
+    "implied_total_mitig_if_backsolved_pct": 50.12,
+    "note": "減傷組成完全未知, 隱含減傷幅度遠高於前兩筆——待user補圍師必闕同session資料佐證, 目前僅供方向性旁證(同樣支持mit應保留), 不用於任何定量反解"
+   },
+   "verification_after_fix": "修後(forcePierce只def=0)用真引擎damage()重算三筆殘差: 法正5.14%/馬岱(若mit=0)10.64%/甘寧(若mit=0)50.12%, 與user統籌三次疊代推算的手算數字一致(驗證腳本: scratchpad/b137_final_anchor_verify.js)"
+  },
+  "weishibiquejue_suppression_anchor": {
+   "desc": "圍師必闕(批136已實作, 陳宮方隊伍持有者對法正/馬岱施加的「造成謀略傷害降低」壓制)同session兩筆不同目標, 用於側面驗證批136的觸發後每回合遞減1/3曲線(而非「受各自屬性縮放」——見下方decisive finding)。",
+   "fazheng_suppression_pct": 68.36,
+   "madai_suppression_pct": 45.57,
+   "ratio_madai_over_fazheng": 0.6666,
+   "decisive_finding": "45.57/68.36=0.6666, 與批136斷言#421已驗證的「觸發後每回合遞減1/3(round(N+1)=round(N)×2/3)」曲線精確吻合(round(N)=68.36%的下一回合即round(N+1)=45.57%)——更可能的解釋是兩筆屬同一壓制實例的相鄰回合快照(法正較早回合命中/馬岱下一回合命中而非「各自屬性不同導致不同%」), 而非統籌原始描述的「受各自屬性縮放」。批136既有實作(#423: 無壓制973.1→有壓制375.0, 降低61.5%)為單一固定command值下的示例, 與本筆session的實際command值不同屬合理(caster的command在該場未知, 無法精確比對絕對值, 但衰減比例0.6666獨立於command值, 已是強驗證)。",
+   "not_used_for": "本筆不用於重新校準壓制base值(19.5%→39%)或command scaleDiv, 因caster身份/command值未知, 僅衰減比例可獨立驗證"
+  },
+  "weishibiquejue_dot_pierce_anchor": {
+   "desc": "圍師必闕叛逃DoT(effect-level e.pierce=true, 即批137修法後mit應保留的DoT路徑)同session三筆, 施放者朱儁, 原欲交叉驗證mit在DoT-pierce路徑下是否仍生效。",
+   "samples": [
+    {
+     "target": "關羽",
+     "dmg": 414,
+     "noted_debuff": "密計誅逆「猶豫」-42.95%(user描述)"
+    },
+    {
+     "target": "馬岱",
+     "dmg": 448,
+     "noted_debuff": "密計誅逆「猶豫」-42.95%(user描述, 與關羽同回合/同幅度)"
+    },
+    {
+     "target": "關羽",
+     "dmg": 643,
+     "noted_debuff": "密計誅逆「猶豫」-21.48%(另一筆, 不同回合, 幅度已衰減)"
+    }
+   ],
+   "mechanism_flag_UNRESOLVED": "查證我方密計誅逆實作(docs/data/tactics_parsed.json): 本文「使該敵軍單體最終傷害降低7.5%→15%」現行實作為k:\"amp\",who:\"enemy\",val:-0.15(負值)——經engine.js/sgz.py applyEffects的who==enemy分流規則(val>0才轉存mitig, val<0直接存為該敵軍單位自己的amp), 這是在削弱『猶豫狀態持有者自己之後的輸出傷害』(該單位攻擊別人時變弱), 而非『猶豫狀態持有者受到傷害時被打折』。若此解讀正確, 則414/448/643三筆與「猶豫」debuff之間可能只是同畫面共同出現、非因果關聯(關羽當下受到的DoT傷害不會因為關羽自己的『猶豫』而改變), 本筆無法直接當作mit在DoT-pierce路徑下生效的決定性證據。三個數字本身仍記錄保留(未來若能取得同回合有/無猶豫的對照組, 或user確認猶豫實際是受到傷害折扣, 可回頭校準), 但『猶豫證實mit在DoT-pierce下生效』此一結論本批暫不採信, 待user釐清猶豫的真實方向(受到傷害折扣 vs 造成傷害折扣)。",
+   "raw_value_note": "三筆若依user描述的百分比反推「未打折」原始傷害分別為725.7/785.3/818.9(各不相同, 可能來自朱儁troop在不同回合的自然衰減, 非異常)"
+  },
+  "fenerjizhan_speed_scale_sidenote": {
+   "desc": "user提及7.16%為SP關羽自身「分而疾戰」兵書(mitig 0.035, scale:speed, scaleDiv:350)在其速度縮放後的數值, 非法正/馬岱錨點的一部分(法正真實減傷已確認僅盾兵營2.5%)。",
+   "our_implementation": "docs/data/bingshu_parsed.json「分而疾戰」: {k:mitig, who:self, val:0.035, dur:99, scale:speed, scaleDiv:350}, 標準SCALE(v)=1+(v-100)/350曲線",
+   "backsolve_check": "0.035×(1+(v-100)/350)=0.0716 → v≈466.0——SP關羽卡面速度僅137.33, 即使加城建CITY(+20)/陣營FACTION(×1.10)也僅約173, 與466落差甚大(需額外~290點速度來源, 遠超一般裝備/緣分可疊幅度)",
+   "status": "UNVERIFIED——結構(mitig+scale:speed+scaleDiv:350)與user描述的機制相符, 但無法用我方已知SP關羽面板精確重現7.16%這個絕對值, 不排除(a)該場SP關羽有我方不掌握的額外速度來源(裝備/緣分/兵種營等), 或(b)350曲線在此有隱藏封頂(如其餘「受屬性影響」曲線常見的×2封頂, 0.035×2=0.07=7%, 與7.16%仍有0.16pp落差), 待user補SP關羽該場實際面板速度值再確認, 暫不作為正式校準錨點, 僅記錄供未來核對"
+  },
+  "open_questions_NOT_resolved_this_batch": {
+   "residual_5pct_gap": {
+    "desc": "法正錨點(唯一減傷成分乾淨已知的一筆)修後仍殘留+5.14%高估。單一樣本不足以判定成因, 本批不改DMG_A/DMG_B常數, 僅列出參考反解供user日後裁決(絕不擅自採用):",
+    "if_attribute_all_to_DMG_B_only": {
+     "current": 1.44,
+     "implied": 1.328,
+     "DMG_A_unchanged": 4.76
+    },
+    "if_attribute_all_to_DMG_A_only": {
+     "current": 4.76,
+     "implied": 4.134,
+     "DMG_B_unchanged": 1.44
+    },
+    "if_attribute_to_both_jointly": "2元1次方程需至少2筆「不同智力值」的乾淨錨點——現有法正+馬岱兩筆陳宮智力皆為353.63(僅troop不同), 聯立求解病態(intel項完全相同, 方程組近奇異), 解出DMG_A≈49/DMG_B≈-6.58等明顯不合理數值, 不具參考價值, 需等待intel值不同的乾淨樣本",
+    "recommendation": "維持DMG_A=4.76/DMG_B=1.44不變, 待更多「減傷成分已知」的乾淨錨點(尤其不同智力值)累積後再議"
+   },
+   "camp_dmg_direction_question": {
+    "desc": "user記憶「盾兵營10級 -2.5%傷害」=受到傷害降低(defensive); 但我方engine.js/sgz.py CAMP_DMG_PER_LV現行實作(this.adds.push([\"amp\", campLv*0.0025, ...]))是「+2.5%造成傷害」(offensive, 施放者自己輸出提高), trace日誌顯示「+2.50%盾兵傷害」與user描述方向相反。",
+    "existing_sourced_anchor": "docs/data/calibration_anchors.json troop_camp鍵(2026-07-03官方建築卡截圖來源, 早於本批): 「每級+0.25%該兵種造成傷害」——與現行offensive實作一致, 但與user本次(2026-07-29)口頭回憶方向相反",
+    "impact_if_direction_is_defensive": "若user回憶正確且應改為defensive mitig, 對法正錨點的影響: 810.32×1.4×(1-0.025)=1106.08(現況, 已含此假設) vs 若現行offensive實作根本不影響法正防禦(法正未攻擊陳宮方, camp加成用不上)則預測應為810.32×1.4=1134.44(不含2.5%折扣)——即現行殘差介於5.14%(defensive成立)與7.84%(defensive不成立, camp對此戰無作用)之間, 尚待user以官方卡最新截圖複核方向",
+    "not_fixed_this_batch": "影響全庫所有涉及兵種營的對局傷害基線, 需user明確裁決後另批處理, 本批僅記錄發現, 不改動CAMP_DMG_PER_LV",
+    "_resolved_batch138": "批138(user 2026-07-29權威裁決, 逐兵種完整說明)確認user記憶正確: 盾兵營應為defensive mitig(受到傷害-2.5%), 非offensive amp。已修正engine.js/sgz.py(CAMP_DMG_PER_LV拆分為CAMP_PCT_PER_LV, 盾兵種改走mitig原語), trace橫幅同步改為「-2.50%受到傷害」。用真實damage()管線交叉驗證確認與本問題當時『impact_if_direction_is_defensive』手算的1106.08逐位元相同(demo()斷言#431), 詳見troop_camp._resolved_batch138_fazheng_impact(含納入counter_mult弓v盾後殘差方向反轉為-10.63%的補充發現)。"
+   },
+   "percentage_pierce_mitig_vs_def_tension": {
+    "desc": "本批user最終原則「破陣只針對素質(統率/智力)帶來的減傷」若嚴格適用, 理論上也應延伸到既有的百分比破陣原語(k:\"pierce\",val:X, 勝戰65%/堅強之花35%/虎痴onKill100%等)——這些現行實作是「val比例削減mit」(dst.addbonus(\"mitig\")*(1-pierce)), 而非「val比例削減def」, 與今天的原則字面上有張力。",
+    "why_not_changed": "此既有k:\"pierce\"→mitig的對應是CO批4(2026-07-13)user明確審核通過的既有慣例(見co_wushuang.json堅強之花_note「確認此為engine既有、已審核通過的破陣→pierce慣例對應」), 與今天(2026-07-29)討論的forcePierce(百分之百的def=0情境, 不同機制)是否為user刻意區分的兩種不同語意(100%全免→動def; 部分%穿透→動mit), 或今天的原則其實應該回頭覆蓋07-13的決定, 本批未獲得user針對此點的明確裁決, 不擅自變動, 列為待裁決項"
+   }
+  }
+ },
+ "sp_liuye_jidingmoujue_20260806": {
+  "_src": "user自YouTube深度解析視頻轉錄, 2026-08-06(見scratchpad/_recheck_user_rulings.md「2026-08-06 SP劉曄改版+屬性計算公式」節)",
+  "official_desc_new": "偷取敵軍智力最高武將24點智力(受智力影響)給我軍智力最高武將; 偷取敵軍武力最高武將24點武力(受智力影響)給我軍武力最高武將(雙偷雙送, 各自選標)",
+  "formula": "偷取量 = 24 × (1 + 智力/520)",
+  "formula_basis": "智力=兵種加成+陣營協力+兵書後的戰內智力(非面板), 即caster.eff(\"intel\")",
+  "curve_shape_note": "此曲線基準點是0(智力=0時倍率恰為1.0), 與引擎既有SCALE_G族(1+(v-100)/div, 基準點100)不同形狀——除數520本身亦是本次首個實測值(非既有350/375/384.6/335等既有曲線族任一值), 批175新增scaleOf/SCALE_G第4參數base(對稱rateScaleOf既有base參數precedent)表達, 呼叫端寫scaleDiv:520+scaleBase:0",
+  "implementation": "docs/data/tactics_parsed.json「計定謀決」(SP劉曄自帶戰法, src:INNATE) effects[0]/[1]兩個k:\"stealStat\"段, amount:24, scale:\"intel\", scaleDiv:520, scaleBase:0",
+  "passive_order_note": "user同時提及「被動戰法結算順序較高(先於一般)」——引擎既有applyPassives() CAT_ORDER=[\"PASSIVE\",\"FORMATION\",\"TROOP\",\"COMMAND\"]已使PASSIVE類戰法(本戰法cat:\"PASSIVE\")優先於其餘三類結算, 語意已滿足, 未新增額外排序機制。但PASSIVE類仍早於兵書(applyPassives()內部兩個for迴圈, 戰法迴圈在前、兵書迴圈在後), 若caster持有蠻勇非勇一類智力加成兵書, 本戰法steal量讀不到兵書加成——誠實記錄, 未在本批調整全域dispatch順序(影響全庫風險過高, 待user專批裁決)。",
+  "status": "IMPLEMENTED_2026-08-06_batch175(單一實測錨點, 未有第二筆獨立樣本交叉驗證除數520本身, 但user明確標注為「首個視頻實測縮放錨點」, 依現行user裁決標準採用)"
+ },
+ "dita_wodun_burn_penalty_20260808": {
+  "_src": "user實戰詳細戰報逐字轉錄, 2026-08-08(見scratchpad/_b176_battle_report.md「劉備行動回合」節; 統籌台帳scratchpad/_b176_ledger.md)",
+  "battle_context": "劉備(藤甲兵持有者)於[姜維][火熾原燎]灼燒狀態下, 同一回合連續兩行結算: 「藤甲兵」效果損兵856(9800→8944), 緊接[姜維][火熾原燎]的「灼燒」效果損兵160(8944→8784)——即該筆灼燒本體tick=160(dotCoef=0.56), 藤甲兵灼燒懲罰=856。",
+  "old_formula_batch141": "bpDmg = dotTickDmg × bp.coef = 160 × 3.0 = 480 —— 與實測856相差78%(376), 不成立。",
+  "new_formula_batch176": "bpDmg = dotTickDmg × (bp.coef / 該筆dot自己的coef) = 160 × (3.0/0.56) ≈ 857.14 —— 與實測856僅差1.14(<0.2%)。",
+  "derivation": "damage()公式 base=max(DMG_A×sqrt(troop)+DMG_B×(atk-def), DMG_FLOOR×sqrt(troop))×coef, max(...)本身不含coef, 故base對coef線性成正比。設X=push當下共用的「每單位coef基準額」(即max(...)×counterMult×moraleMult×(1-mit)等除coef外的全部乘數乘積), 則0.56X應圓整(Math.round)到160且3.0X應圓整到856——解出X需落在[285.17,285.5)這一狹窄區間內才能同時滿足兩條圓整式, 該區間存在且非空, 證實「懲罰段與本體段共用同一push時刻快照, 僅coef參數不同」的假說自洽。",
+  "implementation": "engine.js k===\"dot\"施加端dotEntry新增第9欄(index 8)=dotCoef(該次push實際採用的coef); dotSettle()改用dmg×(bp.coef/dotCoefUsed)取代批141的dmg×bp.coef(entry缺d[8]時零回歸退回舊公式, 供randomStatusDot等尚未補建d[8]的其餘push點/既有測試手動合成entry不受影響); sgz.py對稱同步(_dot_entry追加_dot_coef, dot_settle()同款比例公式+d[8]存在性判斷)。斷言#574(sgz.py)+node parity腳本雙引擎交叉驗證, 詳見scratchpad/_b176_parity_dot_burn.js。",
+  "rng_determinism_note": "刻意不透過『再呼叫一次damage()』實作(會多消耗rnd(), 若caster.fearDur>0或掛preDmgHooks會使既有全部seeded測試的RNG流位移, 波及全庫既有斷言)——改用『比例縮放既有d[0]』的代數等價寫法, 在damage()本身無fear/preDmgHooks分支被觸發的常見情境下與『獨立呼叫damage()』結果逐位元相同, 且zero額外randomness消費。",
+  "regression_updates": "斷言#437(a/d/e, 批141原設計端到端測試)沿用真實apply_effects→k==\"dot\"push路徑(現含d[8]), 三處expect_total公式由dotDmg×(1+bp.coef)改為dotDmg×(1+bp.coef/該筆dot自身coef)——437的『歸屬到縱火者/對帳鐵則/覆蓋刷新/coefIfLeaderIs』等機制驗證目標本身不變, 僅數值公式同步訂正。",
+  "status": "confirmed",
+  "confirmedBy": "user語意裁決2026-08-08: 856即藤甲灼燒300%懲罰, 乘基底非折後tick"
+ },
+ "weizhenhuaxia_rate_chain_20260808": {
+  "_src": "user實戰詳細戰報逐字轉錄, 2026-08-08(見scratchpad/_b176_battle_report.md「關羽行動回合」節)",
+  "battle_context": "關羽威震華夏發動率鏈: 基礎35.00% →(武聖+5.00%)40.00% →(虛實奇謀+12.83%)52.83%。",
+  "base_35pct": "docs/data/tactics_parsed.json「威震華夏」rate:0.35逐位元吻合, 免修。",
+  "wusheng_5pct_flat": "docs/data/equips_parsed.json「武聖」(關羽專屬武器) effects[0]=k:\"rateup\",val:0.05,nativeOnly:true, 無scale(恆定flat 5%)——40.00%=35.00%+5.00%精確吻合, 免修。",
+  "xushiqimou_12_83pct": "docs/data/tactics_parsed.json「虛實奇謀」effects[1]=k:\"rateup\",val:0.08(A/S適性中S支「自帶主動戰法發動率+8%」滿級值),scale:\"intel\",nativeOnly:true,ifLeaderAptIs:\"S\"——引擎rateup消費端 rv=val×rateScaleOf(caster,\"intel\") (RATE_SCALE_DEFAULT_DIV≈384.6154,base=100, 見engine.js L8388/223-227)。反推: 12.83%/8%=1.60375 ⇒ (intel-100)/384.6154=0.60375 ⇒ intel≈332.2——落在engine.js docstring所述『戰內即時素質典型值250~400』範圍內, 屬合理可信值(非唯一可驗證關羽當下真實intel, 但既有公式無需修改即可自洽重現觀測值)。",
+  "conclusion": "整條發動率鏈三段(35%基礎/40%武聖flat/52.83%虛實奇謀scaled)與現行雙引擎實作逐段吻合, 免修——ifLeaderAptIs:\"S\"前提隱含關羽當下騎/盾/弓/槍/器其一兵種適性為S(未獨立驗證, 但與觀測值無矛盾)。",
+  "status": "CONFIRMED_NO_CHANGE_2026-08-08_batch176(三段皆吻合既有實作, 純驗證未修改任何程式碼/資料)"
+ },
+ "yuanqibigong_two_tier_20260808": {
+  "_src": "user實戰詳細戰報逐字轉錄, 2026-08-08(見scratchpad/_b176_battle_report.md「劉備行動回合」節); user語意裁決2026-08-08「那個6.19是仁德載世的減傷」+追加細則「援其必攻單一受益者, 非全體受療者, 選擇規則=被標記者/首位」, 批177訂正批176本條誤讀。",
+  "status": "SUPERSEDED_2026-08-08_batch177——本條原記錄(批176)誤把戰報8行減傷全數歸給援其必攻, 解讀出不存在的『雙層結構』; user批177裁決後訂正: 8行減傷實為兩個獨立來源疊加, 非同一兵書的兩層。訂正內容見下方 corrected_attribution。",
+  "corrected_attribution": {
+   "battle_context": "劉備執行[仁德載世]治療(關羽0/法正219/劉備488)後緊接8行「受到傷害降低」: 劉備12.00%×2(謀略/兵刃)+關羽6.19%×2+法正6.19%×2+劉備6.19%×2——分兩組: 劉備12.00%獨立2行屬【援其必攻】(兵書); 其餘6行(關羽/法正/劉備各6.19%×2)屬【仁德載世】自身mitig段(tactics_parsed.json effects[1], 對每個受療目標同步施加, 3人吻合heal段n:2/nMax:3)。",
+   "yuanqibigong_12pct": "單層, 單一受益者(非全體受療者)——本文「為損失兵力最多的友軍恢復兵力時，使其受到傷害降低」明文『損失兵力最多的友軍』=targetSel:mostDamaged, 天然只選1人。劉備即本場mostDamaged(剛承受856藤甲自傷+160灼燒DoT, troop全隊最低), 12.00%為flat值(無scale), 逐位元吻合戰報, 免修。user追加措辭『被標記者/首位受療者』在本樣本下與mostDamaged=劉備重合, 精確選標規則(是否恆等於mostDamaged, 或另有與mostDamaged不一致的優先序)待更多樣本才能完全排除歧義。詳見docs/data/bingshu_parsed.json援其必攻_note。",
+   "rendezaishi_6_19pct": "6.19%×6行屬仁德載世本身(非援其必攻), 詳見calibration_anchors rendezaishi_mitig_scale_20260808。",
+   "engine_change": "batch177新增兵書層級dealtHeal反應式管線(onDealHealBs, 對稱既有onDealBs/dealtDamage方向), 援其必攻改who:ally+targetSel:mostDamaged+when:{on:dealtHeal}真事件觸發, 取代批176沿用的rate:0.4everyRound機率softfix。docs/engine.js dealtHealFor()/sgz.py dealt_heal_for()同批新增消費端, docs/data/bingshu_parsed.json同批修正。"
+  }
+ },
+ "rendezaishi_mitig_scale_20260808": {
+  "_src": "user實戰詳細戰報逐字轉錄, 2026-08-08(見scratchpad/_b176_battle_report.md「劉備行動回合」節); user語意裁決2026-08-08「那個6.19是仁德載世的減傷」(批177, 訂正批176 yuanqibigong_two_tier_20260808誤把此6行算進援其必攻)。",
+  "battle_context": "劉備施放[仁德載世]治療關羽0/法正219/劉備488(3人, 吻合heal段n:2/nMax:3)後, 緊接6行「受到傷害降低」6.19%: 關羽×2(謀略/兵刃)+法正×2+劉備×2——3位受療者皆同一數值6.19%。",
+  "tactic_raw_text": "data/tactics.json仁德載世effectText: 「每回合治療我軍群體（2-3人，治療率34%→68%，受智力影響），並使其受到傷害降低4%（受智力影響），持續1回合，且有5%→10%機率對敵軍單體施加虛弱...」——本文明文基礎值4%(非批177任務單初始猜測的6%), 且明文scale:受智力影響。",
+  "existing_implementation": "docs/data/tactics_parsed.json仁德載世effects[1]: {k:mitig,who:ally,val:0.04,dur:1,scale:intel,scaleAtPrep:true,everyRound:true,n:2,nMax:3}——此段自批28/82/114起已存在(非本批新建), 目標n/nMax與heal段(effects[0])完全對稱, 3人份、val基於caster(劉備)自身intel縮放(與各別受療者無關, 故3人同值), 結構與本戰報觀測完全吻合。",
+  "scale_derivation": "6.19%/4%=1.5475。現行scaleOf/SCALE_G(v,div,base)=max(0,1+(v-base)/div), 未帶e.scaleDiv/e.scaleBase時div=350(全域SCALE預設)/base=100(標準基準點)。解1+(intel-100)/350=1.5475 → intel≈291.6, 落在批176(weizhenhuaxia_rate_chain_20260808)同款反推方法論確立的『戰內即時素質典型值250~400』合理值域內——與現行div:350公式自洽, 免修/CONFIRMED。",
+  "caveat_350_vs_375": "本效果_note2(批35 C)早已揭露曲線族(350/375)未經實測樣本裁決, 現行沿用全域SCALE(350)預設。本次6.19%樣本若改代入div:375, 解得intel≈305.3, 同樣落在合理值域——兩曲線族皆可用本樣本自洽解釋, 非排他性證據, 不足以在350/375之間仲裁(僅機鑑先識/警戒已有六點實測錨點佐證375, 見status_scale_375_20260704, 本效果不套用)。",
+  "action_taken": "仁德載世effects[1]維持不動(val:0.04, scale:intel, div沿用全域預設350)——結構與數值皆與戰報吻合, 免修。docs/data/tactics_parsed.json同批effects[1]._note3新增本次驗算記錄。",
+  "status": "CONFIRMED_NO_CHANGE_2026-08-08_batch177(結構+基礎值4%+intel縮放皆與戰報吻合, 免修; 350 vs 375曲線族仍未定, 待未來樣本排他性驗證)"
+ },
+ "renrang_flat_command_20260808": {
+  "_src": "user實戰詳細戰報逐字轉錄, 2026-08-08(見scratchpad/_b176_battle_report.md「姜維行動回合」節)",
+  "battle_context": "姜維執行[忍讓]的「忍讓[預備]」效果: 統率提高了3(296.20)。",
+  "data_search_result": "全庫掃描(data/*.json, docs/data/*.json)僅docs/data/tech_options.json一處把「忍讓」列為科技選項名稱字串(與利爪/祝福/躲閃/冰魄/集智同列, 無任何數值/效果欄位), data/tactics.json與data/bingshu.json皆查無「忍讓」——與武聖(equips)/占卜·援其必攻·疾戰突圍·後發先至(bingshu)不同, 忍讓目前是完全未建模的機制(非既有實作數值偏差, 是全新缺口)。",
+  "action_taken": "無現行實作可供校準/修正(巧婦難為無米之炊, 同批176藤甲兵兀突骨案precedent)——記錄戰報揭露的觀測值(統率flat+3)供未來若要建置「科技」系統時的首個實測錨點, 本批不新增科技系統骨架(超出批176對帳範圍, 且僅一筆樣本不足以判斷是否為flat或scale)。",
+  "status": "TODO_UNIMPLEMENTED_2026-08-08_batch176(全新缺口揭露, 非修正候選——需user提供忍讓完整科技說明文字/截圖)"
+ },
+ "dingjunqixi_unknown_tactic_20260808": {
+  "_src": "user實戰詳細戰報逐字轉錄, 2026-08-08(見scratchpad/_b176_battle_report.md「姜維行動回合」「龐統行動回合」節)",
+  "battle_context": "姜維與龐統皆執行[定軍奇襲]的「齊射[預備]」效果(龐統施放後: 關羽規避失敗, 損失兵力221)。",
+  "data_search_result": "全庫掃描(data/tactics.json/tactics_parsed.json/bingshu.json/generals.json/scenarios.json等)完全查無「定軍奇襲」條目——「齊射」本身確實存在, 但現行是弓兵營Lv10城建贈送的BUILDING類戰法(coef:0.3_est, cat:\"BUILDING\", src:\"BUILDING\"), 與『姜維/龐統的[定軍奇襲]內含名為齊射的子效果』語意不同(城建贈送戰法無法解釋為何顯示成『[定軍奇襲]的「齊射[預備]」效果』這種『母戰法+具名子效果』的巢狀顯示格式, 全庫其餘僅火熾原燎/仁德載世等少數戰法有這種『主名+具名子效果』的prep顯示慣例)。「定軍斬將」(蜀系某武將自帶戰法)名稱形似但效果完全不同(control+immune, 非傷害段)。",
+  "action_taken": "無法定性(既非現有『齊射』的別名/異體字, 也非任何已知戰法的錯字), 記為全新缺口——姜維/龐統極可能持有一個本庫完全未收錄的兵書或戰法「定軍奇襲」(母層), 內含具名「齊射」傷害子效果, 與弓兵營BUILDING「齊射」純屬同名巧合。221的傷害量無法歸因(不知道是哪個戰法的coef/施放者是誰的intel或force)。",
+  "status": "TODO_UNKNOWN_TACTIC_2026-08-08_batch176(需user提供「定軍奇襲」完整戰法/兵書說明文字或截圖方能建模, 現行『齊射』BUILDING戰法維持不動不受影響)"
+ }
+}

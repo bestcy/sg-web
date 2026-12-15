@@ -1,0 +1,3452 @@
+{
+  "catalogVersion": "1.2.9",
+  "tactics": [
+    {
+      "id": "zanbi",
+      "name": "暫避其鋒",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "pangde",
+        "xushu"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "開局三回合，降低我軍智力最高者受到的兵刃傷害，以及武力最高者受到的謀略傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "shengqi",
+      "name": "盛氣凌敵",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "caopi",
+        "yanliang"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "開局兩回合，使敵軍兩人每回合都有高機率繳械，無法普通攻擊。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yongwu",
+      "name": "用武通神",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "simayi"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "第 2、4、6、8 回合對敵軍兩人造成逐漸提高的謀略傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "hengge",
+      "name": "橫戈躍馬",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "haozhao",
+        "lingtong"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "開局三回合，降低雙方謀略傷害，並提高普通攻擊與突擊傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "shoubi",
+      "name": "守而必固",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "chengyu",
+        "caozhi"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "嘲諷敵軍主將，並提高自己的統率，持續數回合。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "qiji",
+      "name": "奇計良謀",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "lusu",
+        "jiangwan"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "開局三回合，壓低敵軍武力最高者的兵刃傷害，以及智力最高者的謀略傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "cuorui",
+      "name": "挫銳",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "sunjian",
+        "chenqun"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "開局三回合使敵軍單體虛弱，造成傷害時有機率打空。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "shezhan",
+      "name": "舌戰群儒",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "zhugeliang"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "敵軍嘗試發動主動戰法時，有機率壓低其發動率，並略為提高我軍主動發動率。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "mengzhong",
+      "name": "夢中弒臣",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "caocao"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "自己為主將時，開局由副將分擔傷害；之後若帶有負面，有機率獲得反擊。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yixin",
+      "name": "義心昭烈",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "liubei"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "自己造成治療時降低目標受到的主動傷害；兵力過低時，我軍短時間分攤傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "fengmang",
+      "name": "鋒芒畢露",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "mazhong"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "我軍群體發動準備戰法時，有機率獲得會心與奇謀，可疊加。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "futang",
+      "name": "赴湯蹈火",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "sp-sunjian"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "行動時有機率為我軍群體疊加抵御，並讓抵御更能留住。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "fuji",
+      "name": "撫輯軍民",
+      "type": "指揮",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "前兩回合降低我軍兩人造成與受到的傷害，第三回合再為他們治療。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "tieqi",
+      "name": "鐵騎驅馳",
+      "type": "指揮",
+      "source": "事件",
+      "from": [],
+      "troops": [
+        "騎"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "騎兵專用。開局兩回合使敵軍遇襲；我軍發動突擊後，降低普攻目標統率。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "feigong",
+      "name": "非攻制勝",
+      "type": "指揮",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的指揮戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "linwei",
+      "name": "臨危救主",
+      "type": "指揮",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的指揮戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhongzhi",
+      "name": "眾志成城",
+      "type": "指揮",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的指揮戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhiji",
+      "name": "知己知彼",
+      "type": "指揮",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "有機率提高友軍造成的傷害，攜帶者速度要快才吃得到。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "xushidai",
+      "name": "蓄勢待發",
+      "type": "指揮",
+      "source": "事件",
+      "from": [],
+      "troops": [
+        "盾",
+        "器械"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "定軍山之戰事件戰法。限盾、器械。自身提高智力與統率並獲得先攻，但無法造成傷害；每回合有機率使我軍群體獲得規避。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yudi",
+      "name": "御敵屏障",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "戰鬥前四回合，降低我軍兩人受到的傷害。傳承自郭淮。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "qihu",
+      "name": "騎虎難下",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "其他友軍受到普通攻擊時，有機率禁療該友軍，並對敵軍兩人造成兵刃傷害。傳承自劉封。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhangzhe",
+      "name": "長者之風",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "提高我軍全體武力與智力。傳承自李典。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhaxiang",
+      "name": "詐降",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "首回合自己混亂，之後數回合獲得休整。傳承自廖化。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhengzhuang",
+      "name": "整裝待發",
+      "type": "指揮",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "偶數回合治療我軍兩人，受智力影響。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "weimou",
+      "name": "威謀靡亢",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "weiyan",
+        "jushou"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後使敵軍兩人虛弱；已虛弱者改為叛逃，持續掉血。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "powei",
+      "name": "破軍威勝",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "wangshuang",
+        "manchong"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "降低敵軍單體統率，並造成兵刃傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "guagu",
+      "name": "刮骨療毒",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "huatuo"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "為損失兵力最多的我軍單體清除負面狀態，並依智力治療。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "duohun",
+      "name": "奪魂挾魄",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "xiaoqiao",
+        "caiwenji"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "偷取敵軍屬性，此消彼長。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "hengsao",
+      "name": "橫掃千軍",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "zhaoyun",
+        "guanyu"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍全體造成兵刃傷害；目標已繳械或計窮時，有機率震懾。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "pozhen",
+      "name": "破陣摧堅",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "sunce",
+        "wenchou"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後降低敵軍兩人的統率與智力，並造成兵刃傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "suoxiang",
+      "name": "所向披靡",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "machao",
+        "xuchu"
+      ],
+      "troops": [
+        "騎",
+        "盾",
+        "槍",
+        "器械"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後對敵軍全體造成高額兵刃傷害。騎、盾、槍、器械可用。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "youdi",
+      "name": "誘敵深入",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "simahui",
+        "huaxiong"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後對敵軍兩人施加沙暴，並提高其受到的兵刃傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "linji",
+      "name": "臨機制勝",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "傳承取得的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "beishe",
+      "name": "杯蛇鬼車",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "yuji",
+        "zuoci"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後對敵軍兩人造成謀略傷害，並治療我軍兩人。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yanzhu",
+      "name": "焰逐風飛",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "sp-zhouyu",
+        "sp-zhugeliang"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "SP周瑜、SP諸葛亮傳承的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "weishu",
+      "name": "偽書相間",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "jiaxu"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍單體造成謀略傷害；未混亂則施加混亂，已混亂則使其打向友軍。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "woxin",
+      "name": "臥薪嘗膽",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "sunquan"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍兩人造成兵刃傷害，並依自身功能性狀態提高震懾機率。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "fengzhuo",
+      "name": "風助火勢",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "zhouyu",
+        "huanggai"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍單體造成謀略傷害；目標已灼燒時再補一段。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "hantian",
+      "name": "熯天熾地",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "luxun"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後對敵軍全體造成火攻，並施加灼燒。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "wanjian",
+      "name": "萬箭齊發",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "huangzhong",
+        "xiahouyuan"
+      ],
+      "troops": [
+        "弓"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "弓兵專用。準備後對敵軍全體造成兵刃傷害，並有機率潰逃。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "simian",
+      "name": "四面楚歌",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "xunyu",
+        "liru"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後對敵軍兩人施加中毒。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yili",
+      "name": "一力拒守",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "zhoutai",
+        "yanyan"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "治療自己並提高統率，可疊加；自己為副將時治療改受武力影響。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "chensha",
+      "name": "沉沙決水",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "guojia",
+        "fazheng"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後對敵軍兩人施加水攻，並提高其受到的謀略傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "xingji",
+      "name": "形機軍略",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "jiangwei",
+        "yuanshu"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍單體同時造成兵刃與謀略傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "qingguo",
+      "name": "傾國傾城",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "diaochan"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "貂蟬傳承的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "chenmu",
+      "name": "瞋目橫矛",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "zhangfei"
+      ],
+      "troops": [
+        "騎",
+        "盾",
+        "槍",
+        "器械"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "提高自己武力並獲得群攻。騎、盾、槍、器械可用。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yunchou",
+      "name": "運籌決算",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "xunyou",
+        "zhangchunhua"
+      ],
+      "troops": [
+        "騎",
+        "弓"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "騎兵、弓兵可用。準備後對敵軍全體造成謀略傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "chengdi",
+      "name": "乘敵不虞",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "pangtong",
+        "mayunlu"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後使敵軍主將虛弱，並使我軍主將獲得休整。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "huangtian",
+      "name": "黃天泰平",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "zhangjiao"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後以自己混亂為代價，使敵軍兩人計窮。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "bingfeng",
+      "name": "兵鋒",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "zhangzhao",
+        "menghuo"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "使自己與一名友軍進入連擊，每回合可以普通攻擊兩次。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhice",
+      "name": "智計",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "chengong",
+        "zhanghong"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "降低敵軍兩人的武力與智力，可疊加。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jiemeng",
+      "name": "結盟",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "sunshangxiang"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "選擇一名異性友軍，對方獲得治療或功能性增益時，自己有機率得到相同效果。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yijin",
+      "name": "益其金鼓",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "sp-lvmeng",
+        "dongbai"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "SP呂蒙、董白傳承的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jieli",
+      "name": "竭力佐謀",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "sp-xunyu",
+        "zhangrang"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "SP荀彧、張讓傳承的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "dingmou",
+      "name": "定謀貴決",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "xuyou"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "許攸傳承的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yinli",
+      "name": "因利制權",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "sp-liuye",
+        "zhugege"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "SP劉曄、諸葛恪傳承的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jifeng",
+      "name": "疾風驟雨",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "sp-zhangbao",
+        "sp-zhangliang"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "SP張寶、SP張梁傳承的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "shangbing",
+      "name": "上兵伐謀",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "sp-caozhen"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "SP曹真傳承的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "wanjun",
+      "name": "萬軍奪帥",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "sp-machao",
+        "sp-xuchu"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "SP馬超、SP許褚傳承的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yihua",
+      "name": "移花接木",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "madai"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "馬岱傳承的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "caochuan",
+      "name": "草船借箭",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "移除我軍群體負面，並給予急救，受傷時有機率依統率回復。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yingcheng",
+      "name": "嬰城自守",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "治療我軍兩人，並使他們獲得一回合休整。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "huochi",
+      "name": "火熾原燎",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的火系主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jushui",
+      "name": "據水斷橋",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": [
+        "騎",
+        "盾",
+        "槍",
+        "器械"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍群體施加潰逃並降低其傷害，自己獲得倒戈。騎、盾、槍、器械可用。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jueqi",
+      "name": "絕其汲道",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後對敵軍群體造成兵刃傷害，並施加禁療。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "fenzui",
+      "name": "焚輜營壘",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍兩人造成謀略傷害，並施加禁療。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jueshui",
+      "name": "決水潰城",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後對敵軍群體施加破壞與水攻；首回合發動時可不準備。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jiqi",
+      "name": "擊其惰歸",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": [
+        "盾"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "盾兵專用。下回合前若受到沉重傷害則治療並減謀略傷，否則對敵軍全體造成兵刃傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "duxing",
+      "name": "獨行赴斗",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "嘲諷敵軍全體，並提高自己的統率。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "linfeng",
+      "name": "臨鋒決敵",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "chediao",
+      "name": "掣刀斫敵",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhongwang",
+      "name": "眾望所歸",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "shuzhuang",
+      "name": "梳妝擲戟",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的主動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "lingji",
+      "name": "靈機一動",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": [
+        "騎",
+        "器械"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的主動戰法。限騎、器械。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "luli",
+      "name": "戮力同心",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的主動戰法。依智力治療我軍單體並提高統率，可疊加。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhanjiang",
+      "name": "斬將搴旗",
+      "type": "主動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍群體造成兵刃傷害，並有機率計窮。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zuoshou",
+      "name": "坐守孤城",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "回復我軍兩人兵力，受智力影響。傳承自審配。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "luofeng",
+      "name": "落鳳",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對隨機敵軍單體造成兵刃傷害，並計窮一回合。傳承自張任。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "qingyong",
+      "name": "輕勇飛燕",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍單體造成兵刃傷害，隨機打出數段。傳承自張燕。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yaoshu",
+      "name": "妖術",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後對敵軍全體施加沙暴，並使自己獲得一次抵御。傳承自張寶。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "bishiji",
+      "name": "避實擊虛",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對統率最低的敵軍單體造成兵刃傷害。傳承自臧霸。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "buru",
+      "name": "不辱使命",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍單體造成兵刃傷害，並有機率震懾。傳承自潘璋。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zuoyou",
+      "name": "左右開弓",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": [
+        "弓"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "弓兵專用。提高會心並對敵軍單體造成兵刃傷害；目標為騎兵時附加潰逃。傳承自韓當。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "duanbing",
+      "name": "短兵相見",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "降低敵軍單體統率，並造成兵刃傷害。傳承自丁奉。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "baolian",
+      "name": "暴斂四方",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍單體造成兩次兵刃傷害；目標已震懾時施加禁療。傳承自郭汜。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zongbing",
+      "name": "縱兵劫掠",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍單體造成兵刃傷害並震懾。傳承自李傕。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "tianjiang",
+      "name": "天降火雨",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後對敵軍兩人造成兵刃傷害並施加灼燒。傳承自蔣欽。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "tuji",
+      "name": "屠幾上肉",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍單體同時造成兵刃與謀略傷害。傳承自曹真。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "liaoshi",
+      "name": "料事如神",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍兩人造成謀略傷害，並降低其造成的傷害。傳承自劉曄。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "shengdong",
+      "name": "聲東擊西",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "準備後對敵軍兩人造成謀略傷害，並降低速度。傳承自董允、朱儁。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "luolei",
+      "name": "落雷",
+      "type": "主動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對隨機單體造成謀略傷害，並提高其受到的謀略傷害；有小機率打到友軍。傳承自陳琳。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yiqi",
+      "name": "一騎當千",
+      "type": "突擊",
+      "source": "傳承",
+      "from": [
+        "lvbu"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "普通攻擊後對敵軍全體造成兵刃傷害；自己為主將時這段更痛。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "baoli",
+      "name": "暴戾無仁",
+      "type": "突擊",
+      "source": "傳承",
+      "from": [
+        "dongzhuo"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "普通攻擊後再打一段兵刃傷害，並使目標混亂。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "baiqi",
+      "name": "百騎劫營",
+      "type": "突擊",
+      "source": "傳承",
+      "from": [
+        "ganning"
+      ],
+      "troops": [
+        "騎"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "騎兵專用。普通攻擊後追打敵軍單體，並有機率再打敵軍主將。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhechong",
+      "name": "折衝御侮",
+      "type": "突擊",
+      "source": "傳承",
+      "from": [
+        "taishici",
+        "dianwei"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "普通攻擊後降低隨機敵軍的統率與智力；自己不是主將時，再給主將抵御。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "sucheng",
+      "name": "速乘其利",
+      "type": "突擊",
+      "source": "傳承",
+      "from": [
+        "wangyuanji",
+        "sp-zhujun"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "普通攻擊後對目標造成兵刃傷害，並計窮一回合。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "xiancheng",
+      "name": "先成其慮",
+      "type": "突擊",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "傳承取得的突擊戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "kedi",
+      "name": "克敵制勝",
+      "type": "突擊",
+      "source": "傳承",
+      "from": [
+        "chengpu",
+        "yujin"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "普通攻擊後造成謀略傷害；目標潰逃或中毒時，有機率虛弱。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yongzhe",
+      "name": "勇者得前",
+      "type": "突擊",
+      "source": "傳承",
+      "from": [
+        "zhangliao"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "普通攻擊後獲得一次抵御，並提高下一次主動戰法傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "dangfeng",
+      "name": "當鋒摧決",
+      "type": "突擊",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "普通攻擊後造成謀略傷害，並偽報一回合，壓制被動與指揮。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "guishen",
+      "name": "鬼神霆威",
+      "type": "突擊",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "普通攻擊後再打一段高額兵刃；自己為主將且目標殘血時傷害更高。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "cuifeng",
+      "name": "摧鋒斷刃",
+      "type": "突擊",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "普通攻擊後追加數段兵刃傷害；目標武力較低時再壓低其傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "wangong",
+      "name": "彎弓飲羽",
+      "type": "突擊",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "普通攻擊後降低目標統率，並計窮一回合。傳承自沙摩柯。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "shouqi",
+      "name": "手起刀落",
+      "type": "突擊",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "普通攻擊後再對目標打出一段兵刃傷害。傳承自文聘。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "ancang",
+      "name": "暗藏玄機",
+      "type": "突擊",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "普通攻擊後追打兵刃；打到敵軍主將時再補一段謀略傷害。傳承自韓遂。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "shibie",
+      "name": "士別三日",
+      "type": "被動",
+      "source": "傳承",
+      "from": [
+        "lvmeng"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "前三回合無法普通攻擊但有機率規避，第四回合提高智力並對敵軍全體造成謀略傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "bingwu",
+      "name": "兵無常勢",
+      "type": "被動",
+      "source": "傳承",
+      "from": [
+        "zhurong",
+        "tianfeng"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "自己累積第三次普通攻擊時，對目標造成謀略傷害並治療自己。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "juedi",
+      "name": "絕地反擊",
+      "type": "被動",
+      "source": "傳承",
+      "from": [
+        "xiahoudun",
+        "lvlingqi"
+      ],
+      "troops": [
+        "騎",
+        "盾",
+        "槍"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "每次受到兵刃傷害提高武力；第五回合依疊層對敵軍全體造成兵刃傷害。騎、盾、槍可用。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "wenwu",
+      "name": "文武雙全",
+      "type": "被動",
+      "source": "傳承",
+      "from": [
+        "zhonghui",
+        "dengai"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "造成謀略傷害時提高智力，造成兵刃傷害時提高武力，皆可疊加。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "hejun",
+      "name": "合軍聚眾",
+      "type": "被動",
+      "source": "傳承",
+      "from": [
+        "xuhuang",
+        "yuanshao"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "使自己獲得休整，每回合回復兵力。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "chengsheng",
+      "name": "乘勝長驅",
+      "type": "被動",
+      "source": "傳承",
+      "from": [
+        "lukang",
+        "gaolan"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "每回合提高自己造成的傷害，可疊加到戰鬥結束。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "shizheng",
+      "name": "士爭先赴",
+      "type": "被動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "傳承取得的被動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "meihuo",
+      "name": "魅惑",
+      "type": "被動",
+      "source": "傳承",
+      "from": [
+        "daqiao",
+        "zhenji"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "受到普通攻擊時，有機率使攻擊者陷入混亂、計窮、繳械、虛弱之一。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhongyong",
+      "name": "忠勇義烈",
+      "type": "被動",
+      "source": "傳承",
+      "from": [
+        "sp-guanyu",
+        "sp-pangde"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "SP關羽、SP龐德傳承的被動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhengjun",
+      "name": "整軍經武",
+      "type": "被動",
+      "source": "傳承",
+      "from": [
+        "sp-huangfusong"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "SP皇甫嵩傳承的被動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhenyu",
+      "name": "臻於至善",
+      "type": "被動",
+      "source": "傳承",
+      "from": [
+        "wangyi"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "王異傳承的被動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "gongbu",
+      "name": "功不唐捐",
+      "type": "被動",
+      "source": "傳承",
+      "from": [
+        "sp-huangyueying"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "SP黃月英傳承的被動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yigua",
+      "name": "以寡敵眾",
+      "type": "被動",
+      "source": "傳承",
+      "from": [
+        "sp-dianwei"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "SP典韋傳承的被動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "taiping",
+      "name": "太平道法",
+      "type": "被動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "提高奇謀與自帶主動戰法發動率；自己為黃巾軍主將時，副將也吃到發動率。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "luoyi",
+      "name": "裸衣血戰",
+      "type": "被動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "無法發動主動。前三回合獲得高額連擊與倒戈，並降低自己與一名敵軍的統率。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "huju",
+      "name": "虎踞鷹揚",
+      "type": "被動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "免疫繳械；普通攻擊後提高自己造成的兵刃傷害，可疊加。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yinxian",
+      "name": "引弦力戰",
+      "type": "被動",
+      "source": "事件",
+      "from": [],
+      "troops": [
+        "弓"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "弓兵專用。普通攻擊後有機率獲得群攻；已有群攻則提高武力。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "xueren",
+      "name": "血刃爭鋒",
+      "type": "被動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "提高普通攻擊傷害，並在普攻後對目標累積酣鬥，疊滿後再提高普攻傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "qiling",
+      "name": "氣凌三軍",
+      "type": "被動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "受到普通攻擊時反擊；自己為副將時反擊更痛。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "gangyong",
+      "name": "剛勇無前",
+      "type": "被動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "受到兵刃傷害後，下回合提高會心，並提高下一次攻擊的傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhongdong",
+      "name": "眾動萬計",
+      "type": "被動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的被動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "qianli",
+      "name": "千里走單騎",
+      "type": "被動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的被動戰法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "shencang",
+      "name": "深藏若虛",
+      "type": "被動",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "每回合治療自身並降低受到的傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "baimei",
+      "name": "白眉",
+      "type": "被動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "提高自身主動戰法的發動率。傳承自馬良。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "ziyu",
+      "name": "自愈",
+      "type": "被動",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "使自己獲得休整，每回合回復兵力。傳承自董襲。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "hubao",
+      "name": "虎豹騎",
+      "type": "兵種",
+      "source": "傳承",
+      "from": [
+        "caochun"
+      ],
+      "troops": [
+        "騎"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "騎兵進階為虎豹騎，提高武力，並提高突擊戰法發動率。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "xiliang",
+      "name": "西涼鐵騎",
+      "type": "兵種",
+      "source": "傳承",
+      "from": [
+        "mateng"
+      ],
+      "troops": [
+        "騎"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "騎兵進階為西涼鐵騎，開局數回合提高我軍會心。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "xiangbing",
+      "name": "象兵",
+      "type": "兵種",
+      "source": "傳承",
+      "from": [
+        "muludawang"
+      ],
+      "troops": [
+        "騎"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "騎兵進階為象兵。延後結算部分傷害，但灼燒時會群攻並混亂。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "baima",
+      "name": "白馬義從",
+      "type": "兵種",
+      "source": "傳承",
+      "from": [
+        "gongsunzan"
+      ],
+      "troops": [
+        "弓"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "弓兵進階為白馬義從。提高行軍速度，開局先攻並提高主動發動率。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "wudang",
+      "name": "無當飛軍",
+      "type": "兵種",
+      "source": "傳承",
+      "from": [
+        "wangping"
+      ],
+      "troops": [
+        "弓"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "弓兵進階為無當飛軍。提高統率與速度，並在首回合施加中毒。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "baimao",
+      "name": "白毦兵",
+      "type": "兵種",
+      "source": "傳承",
+      "from": [
+        "chendao"
+      ],
+      "troops": [
+        "槍"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "槍兵進階為白毦兵。普通攻擊後有機率再打一段謀略傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "daji",
+      "name": "大戟士",
+      "type": "兵種",
+      "source": "傳承",
+      "from": [
+        "zhanghe"
+      ],
+      "troops": [
+        "槍"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "槍兵進階為大戟士。普通攻擊時有機率對另一名敵軍造成兵刃傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "xianzhen",
+      "name": "陷陣營",
+      "type": "兵種",
+      "source": "傳承",
+      "from": [
+        "gaoshun"
+      ],
+      "troops": [
+        "盾"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "盾兵進階為陷陣營。提高武力與統率，開局數回合獲得急救。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "tengjia",
+      "name": "藤甲兵",
+      "type": "兵種",
+      "source": "傳承",
+      "from": [
+        "wutugu"
+      ],
+      "troops": [
+        "盾"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "盾兵進階為藤甲兵。大幅降低兵刃傷害，但怕灼燒。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "xiandeng",
+      "name": "先登死士",
+      "type": "兵種",
+      "source": "傳承",
+      "from": [
+        "quyi"
+      ],
+      "troops": [
+        "弓"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "弓兵進階為先登死士，使我軍免疫遇襲。傳承自麴義。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "qingzhou",
+      "name": "青州兵",
+      "type": "兵種",
+      "source": "事件",
+      "from": [],
+      "troops": [
+        "槍"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "槍兵進階為青州兵。造成傷害時有機率提高本次傷害，並壓低下次敵軍傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jinfan",
+      "name": "錦帆軍",
+      "type": "兵種",
+      "source": "事件",
+      "from": [],
+      "troops": [
+        "弓"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "弓兵進階為錦帆軍。普通攻擊有機率潰逃；目標已潰逃則再造成兵刃並回血。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "huwei",
+      "name": "虎衛軍",
+      "type": "兵種",
+      "source": "事件",
+      "from": [],
+      "troops": [
+        "盾"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "盾兵進階為虎衛軍。主將即將被普攻時，副將提高武力並反打攻擊者。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "danyang",
+      "name": "丹陽兵",
+      "type": "兵種",
+      "source": "事件",
+      "from": [],
+      "troops": [
+        "盾"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "盾兵進階為丹陽兵，偏向壓制謀略傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "feixiong",
+      "name": "飛熊軍",
+      "type": "兵種",
+      "source": "事件",
+      "from": [],
+      "troops": [
+        "騎"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "騎兵進階為飛熊軍，治療可以轉成謀略傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jiefan",
+      "name": "解煩衛",
+      "type": "兵種",
+      "source": "事件",
+      "from": [],
+      "troops": [
+        "槍"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "槍兵進階為解煩衛。普通攻擊時有機率造成傷害，否則回復兵力。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "fengshi",
+      "name": "鋒矢陣",
+      "type": "陣法",
+      "source": "傳承",
+      "from": [
+        "huangyueying",
+        "lejin"
+      ],
+      "troops": [
+        "騎",
+        "盾",
+        "槍"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "騎、盾、槍可用。提高主將傷害也更易受傷；副將傷害下降，但更耐打。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yulin",
+      "name": "魚鱗陣",
+      "type": "陣法",
+      "source": "傳承",
+      "from": [
+        "sp-fazheng",
+        "sp-huangzhong"
+      ],
+      "troops": [
+        "盾",
+        "器械"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "盾、器械可用。提高我軍統率，受擊時有機會獲得抵御或治療。傳承自SP法正、SP黃忠。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jixing",
+      "name": "箕形陣",
+      "type": "陣法",
+      "source": "傳承",
+      "from": [
+        "guanyinping",
+        "sp-yuanshao"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "開局兩回合壓低敵軍主將造成的傷害，並讓兩名副將分別少吃兵刃或謀略。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "bamen",
+      "name": "八門金鎖陣",
+      "type": "陣法",
+      "source": "傳承",
+      "from": [
+        "caoren"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "戰鬥前三回合，壓低敵軍兩人造成的傷害，並讓我軍主將先攻。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yanxing",
+      "name": "雁行陣",
+      "type": "陣法",
+      "source": "傳承",
+      "from": [
+        "sp-luzhi"
+      ],
+      "troops": [
+        "弓"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "弓兵專用。每回合有機率把敵軍的減傷轉到我軍、把友軍負面轉給敵軍，並讓我軍統率最低者偷取敵軍統率。傳承自SP盧植。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "sanshi",
+      "name": "三勢陣",
+      "type": "陣法",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "三人陣營都不同時，提高主將自帶主動或突擊的發動率，並輪流調整兩名副將。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "xingyi",
+      "name": "形一陣",
+      "type": "陣法",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的陣法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "wufeng",
+      "name": "武鋒陣",
+      "type": "陣法",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "三人兵種適性都不同時，主將更易成為目標並減傷，兩名副將分別增傷或治療。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "qianlong",
+      "name": "潛龍陣",
+      "type": "陣法",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "事件兌換的陣法。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jingshu",
+      "name": "經術政要",
+      "type": "內政",
+      "source": "傳承",
+      "from": [
+        "caiyong"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "提高政治，適合內政委任。傳承自蔡邕。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "canglin",
+      "name": "倉廩豐實",
+      "type": "內政",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "委任為糧草官時提高糧食產量。",
+      "rank": "A",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "fengyan",
+      "name": "風焰相形",
+      "type": "指揮",
+      "source": "自帶",
+      "from": [
+        "duwei-shenheng"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "成功發動主動或突擊戰法時，有機率治療我軍單體，並有較高機率立刻再施放一次；再次發動無需準備與冷卻。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "xiansheng",
+      "name": "先聲奪人",
+      "type": "指揮",
+      "source": "自帶",
+      "from": [
+        "duwei-qinxi"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "偷取敵軍武力最高者的武力與速度給我軍武力最高者，並偷取智力最高者的智力與統率給我軍智力最高者。可疊加，持續兩回合。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "beigong",
+      "name": "杯弓蛇影",
+      "type": "指揮",
+      "source": "自帶",
+      "from": [
+        "duwei-liuqin"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "戰鬥前數回合降低敵軍全體戰鬥屬性；中後段並有機率使敵軍群體陷入恐懼，造成傷害或施加控制時可能失敗。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jianru",
+      "name": "堅如磐石",
+      "type": "指揮",
+      "source": "自帶",
+      "from": [
+        "duwei-xiaozhi"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "每回合依統率差對敵軍單體造成無視防禦的傷害，並將一部分轉為可抵擋傷害的俘兵，隨機施放數次。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jianba",
+      "name": "劍拔弩張",
+      "type": "指揮",
+      "source": "自帶",
+      "from": [
+        "duwei-chenyi"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "友軍受傷時有機率對敵軍單體反打，每名武將每回合次數有限；我軍統率最高者被控制時，還會對敵軍全體造成傷害。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "liuyun",
+      "name": "流雲千變",
+      "type": "主動",
+      "source": "自帶",
+      "from": [
+        "duwei-zhoushao"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "隨機施放因利制權、坐守孤城、淨化、智計、料事如神、杯蛇鬼車其中一項的滿級效果，可執行一到兩次，無需準備與冷卻。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "zhenfeng",
+      "name": "針鋒相對",
+      "type": "指揮",
+      "source": "自帶",
+      "from": [
+        "duwei-chenxi"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "自身無法造成傷害。第二回合起，友軍受到普通攻擊後有機率發動反擊，且可觸發普通攻擊類效果。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jigao",
+      "name": "技高一籌",
+      "type": "指揮",
+      "source": "自帶",
+      "from": [
+        "duwei-suxin"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "敵軍發動主動戰法時，我軍智力最高者有機率打出謀略反擊；發動突擊戰法時，武力最高者有機率打出兵刃反擊。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "pofu",
+      "name": "破釜沉舟",
+      "type": "指揮",
+      "source": "自帶",
+      "from": [
+        "duwei-huangfuhong"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "使我軍統率最高者減傷，並有較高機率嘲諷敵軍全體；偶數回合還有機率治療該武將。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "huanbing",
+      "name": "緩兵之計",
+      "type": "主動",
+      "source": "自帶",
+      "from": [
+        "duwei-xuyan"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵我隨機武將多次施加抵御。落到我軍則降低受到的傷害，落到敵軍則降低其造成的傷害，持續一回合。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yuzhan",
+      "name": "愈戰愈勇",
+      "type": "指揮",
+      "source": "自帶",
+      "from": [
+        "duwei-yangqi"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "我軍發動主動戰法後有機率提高戰鬥屬性，可疊加到戰鬥結束；累積觸發數次後治療我軍全體。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "yunwei",
+      "name": "運籌帷幄",
+      "type": "指揮",
+      "source": "自帶",
+      "from": [
+        "duwei-machan"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "戰鬥前數回合降低友軍受到的傷害，並賦予急救，受傷時有機率依智力獲得治療。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "huijun",
+      "name": "麾軍結陣",
+      "type": "指揮",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "自帶戰法為主動戰法時生效：前4回合提升自身主動戰法發動率（準備戰法提升更高）。第5回合行動前隨機對敵方單體造成兵刃傷害，或治療我軍兵力最低的友軍。",
+      "rank": "S",
+      "obtain": "事件",
+      "sourceUrl": "https://sgsdeck.com/tactics/麾軍結陣",
+      "status": "已核",
+      "note": "使用者確認 2026-11-08。台港澳新聞稿（https://gnn.gamer.com.tw/detail.php?sn=311072 、https://news.omg.com.tw/News/NewsContent?NewsID=13659）寫作「魔軍結陣」，圖鑑依遊戲內／sgsdeck 用「麾軍結陣」。"
+    },
+    {
+      "id": "yanren",
+      "name": "燕人咆哮",
+      "type": "被動",
+      "source": "自帶",
+      "from": [
+        "zhangfei"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "第二、四回合對敵軍全體造成兵刃傷害；目標處於繳械或計窮時降低統率。自身為主將時，第六回合再打一輪。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "jiangtian",
+      "name": "江天長焰",
+      "type": "指揮",
+      "source": "自帶",
+      "from": [
+        "sp-zhouyu"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "每回合對敵軍施加長焰，提高其受到的謀略傷害，並造成謀略傷害。自身為主將時，長焰夠多有機率再打一次。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "huoshao",
+      "name": "火燒連營",
+      "type": "主動",
+      "source": "自帶",
+      "from": [
+        "luxun"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對敵軍群體造成謀略傷害並施加灼燒；目標已在灼燒時傷害更高。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "weiwu",
+      "name": "威武並昭",
+      "type": "突擊",
+      "source": "自帶",
+      "from": [
+        "sp-machao"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "普通攻擊後對敵軍單體造成兵刃傷害，並降低目標統率。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "fuwei",
+      "name": "扶危定傾",
+      "type": "指揮",
+      "source": "自帶",
+      "from": [
+        "sp-huangfusong"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "援護我軍承受一部分傷害，受到普通攻擊時反擊，並以休整回復兵力。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "aoni",
+      "name": "傲睨王侯",
+      "type": "指揮",
+      "source": "自帶",
+      "from": [
+        "xuyou"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "偷取敵軍屬性，轉為我軍的持續增益。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "shenmou",
+      "name": "深謀遠慮",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "sp-bulianshi"
+      ],
+      "troops": [
+        "弓",
+        "器械"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "將我軍主將的普通攻擊轉為謀略傷害，造成謀略傷害時治療我軍單體。僅弓兵與器械。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "gangrou-ji",
+      "name": "剛柔並濟",
+      "type": "指揮",
+      "source": "傳承",
+      "from": [
+        "sp-dongzhuo"
+      ],
+      "troops": [
+        "弓",
+        "器械"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "降低我軍兵力最低者受到的傷害，並壓低敵軍兵力最高者的輸出。僅弓兵與器械。",
+      "rank": "S",
+      "sourceUrl": "",
+      "status": "已核",
+      "note": ""
+    },
+    {
+      "id": "tuo-duohun",
+      "name": "拓·奪魂挾魄",
+      "type": "主動",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法奪魂挾魄",
+      "rank": "S",
+      "obtain": {
+        "yingxiong": "賽季商店",
+        "hanyan": "拓印四選一",
+        "bingyan": "賽季商店"
+      },
+      "variant": "拓",
+      "scenarios": [
+        "yingxiong",
+        "hanyan",
+        "bingyan"
+      ],
+      "sourceUrl": "https://sgsdeck.com/seasons/pk-s27",
+      "status": "已核",
+      "note": "英雄命世從賽季商店取得，漢焰長明改為拓印四選一。兵演春秋賽季商店依 sgsdeck 轉錄，官網原文待再核（https://sgsdeck.com/seasons/og-兵演春秋）。使用者確認 2026-11-08"
+    },
+    {
+      "id": "tuo-shibie",
+      "name": "拓·士別三日",
+      "type": "被動",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法士別三日",
+      "rank": "S",
+      "obtain": "賽季商店",
+      "variant": "拓",
+      "scenarios": [
+        "bingyan"
+      ],
+      "sourceUrl": "https://sgsdeck.com/seasons/og-兵演春秋",
+      "status": "待核",
+      "note": "效果同原戰法。兵演春秋賽季商店。sgsdeck 轉錄，官網原文待再核（https://sgsdeck.com/seasons/og-兵演春秋）。"
+    },
+    {
+      "id": "tuo-yigua",
+      "name": "拓·以寡敵眾",
+      "type": "被動",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法以寡敵眾",
+      "rank": "S",
+      "obtain": "賽季商店",
+      "variant": "拓",
+      "scenarios": [
+        "yingxiong"
+      ],
+      "sourceUrl": "",
+      "status": "已核",
+      "note": "效果同原戰法。英雄命世賽季商店。使用者確認 2026-11-09"
+    },
+    {
+      "id": "tuo-jifeng",
+      "name": "拓·疾風驟雨",
+      "type": "主動",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法疾風驟雨",
+      "rank": "S",
+      "obtain": "賽季商店",
+      "variant": "拓",
+      "scenarios": [
+        "yingxiong"
+      ],
+      "sourceUrl": "",
+      "status": "已核",
+      "note": "效果同原戰法。英雄命世賽季商店。使用者確認 2026-11-09"
+    },
+    {
+      "id": "jing-yulin",
+      "name": "精·魚鱗陣",
+      "type": "陣法",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法魚鱗陣",
+      "rank": "S",
+      "obtain": "賽季商店",
+      "variant": "精",
+      "scenarios": [
+        "yingxiong"
+      ],
+      "sourceUrl": "",
+      "status": "已核",
+      "note": "精進版通常不限兵種。英雄命世賽季商店。使用者確認 2026-11-09"
+    },
+    {
+      "id": "jing-fengshi",
+      "name": "精·鋒矢陣",
+      "type": "陣法",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法鋒矢陣",
+      "rank": "S",
+      "obtain": "賽季商店",
+      "variant": "精",
+      "scenarios": [
+        "yingxiong"
+      ],
+      "sourceUrl": "",
+      "status": "已核",
+      "note": "精進版通常不限兵種（原鋒矢陣限騎、盾、槍）。英雄命世賽季商店。使用者確認 2026-11-09"
+    },
+    {
+      "id": "tuo-xushi",
+      "name": "拓·蓄勢待發",
+      "type": "指揮",
+      "source": "賽季",
+      "from": [],
+      "troops": [
+        "盾",
+        "器械"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法蓄勢待發",
+      "rank": "S",
+      "obtain": "賽季商店",
+      "variant": "拓",
+      "scenarios": [
+        "bingyan"
+      ],
+      "sourceUrl": "https://sgsdeck.com/seasons/og-兵演春秋",
+      "status": "待核",
+      "note": "效果同原戰法（限盾、器械）。兵演春秋賽季商店。sgsdeck 轉錄，官網原文待再核（https://sgsdeck.com/seasons/og-兵演春秋）。"
+    },
+    {
+      "id": "tuo-caochuan",
+      "name": "拓·草船借箭",
+      "type": "主動",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法草船借箭",
+      "rank": "S",
+      "obtain": {
+        "yingxiong": "賽季商店",
+        "hanyan": "拓印四選一",
+        "bingyan": "賽季商店"
+      },
+      "variant": "拓",
+      "scenarios": [
+        "yingxiong",
+        "hanyan",
+        "bingyan"
+      ],
+      "sourceUrl": "https://sgsdeck.com/seasons/pk-s27",
+      "status": "已核",
+      "note": "英雄命世從賽季商店取得，漢焰長明改為拓印四選一。兵演春秋賽季商店依 sgsdeck 轉錄，官網原文待再核（https://sgsdeck.com/seasons/og-兵演春秋）。使用者確認 2026-11-08"
+    },
+    {
+      "id": "tuo-guagu",
+      "name": "拓·刮骨療毒",
+      "type": "主動",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法刮骨療毒",
+      "rank": "S",
+      "obtain": {
+        "yingxiong": "賽季商店",
+        "hanyan": "拓印四選一",
+        "bingyan": "賽季商店"
+      },
+      "variant": "拓",
+      "scenarios": [
+        "yingxiong",
+        "hanyan",
+        "bingyan"
+      ],
+      "sourceUrl": "https://sgsdeck.com/seasons/pk-s27",
+      "status": "已核",
+      "note": "英雄命世從賽季商店取得，漢焰長明改為拓印四選一。兵演春秋賽季商店依 sgsdeck 轉錄，官網原文待再核（https://sgsdeck.com/seasons/og-兵演春秋）。使用者確認 2026-11-08"
+    },
+    {
+      "id": "jing-lingji",
+      "name": "精·靈機一動",
+      "type": "主動",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法靈機一動。全兵種可用，屬性提升較原戰法為弱。",
+      "rank": "S",
+      "obtain": "賽季商店",
+      "variant": "精",
+      "scenarios": [
+        "bingyan"
+      ],
+      "sourceUrl": "https://sgsdeck.com/seasons/og-兵演春秋",
+      "status": "待核",
+      "note": "兵演春秋賽季商店。全兵種可用、屬性提升較原戰法為弱，見巴哈「小海殤」https://forum.gamer.com.tw/C.php?bsn=36815&snA=11574（2026-09-02）。sgsdeck 寫發動率仍為 55%、智力／統率／魅力提升由 7.5→15 降為 5.5→10，稱引自該文先鋒服截圖；本輪打開該文正文未見此數值，截圖多為政令畫面，數值仍待核。sgsdeck 轉錄，官網原文待再核（https://sgsdeck.com/seasons/og-兵演春秋）。"
+    },
+    {
+      "id": "cangqi",
+      "name": "藏器待時",
+      "type": "被動",
+      "source": "傳承",
+      "from": [
+        "sp-caocao"
+      ],
+      "troops": [
+        "盾",
+        "器械"
+      ],
+      "copies": 1,
+      "orange": true,
+      "desc": "前2回合，自身受到的普通攻擊傷害降低10%→20%（受統帥影響）。第3回合起，自身自帶主動戰法發動率提升4%→8%（受武力影響），且造成傷害時有15%→30%機率附帶10%→20%破陣（受武力影響）。僅盾兵與器械。",
+      "rank": "S",
+      "obtain": "傳承",
+      "fromNames": [
+        "SP曹操"
+      ],
+      "sourceUrl": "https://sgsdeck.com/tactics/藏器待時",
+      "status": "已核",
+      "note": "傳承自 SP曹操。使用者確認 2026-11-08。兵演春秋同樣適用。使用者確認 2026-11-12"
+    },
+    {
+      "id": "jueji",
+      "name": "絕計折謀",
+      "type": "主動",
+      "source": "傳承",
+      "from": [
+        "heshi"
+      ],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "40%機率對敵軍隨機武將造成謀略傷害（118%→236%，受智力影響），並施加技窮狀態，持續1回合。",
+      "rank": "S",
+      "obtain": "傳承",
+      "fromNames": [
+        "何氏"
+      ],
+      "sourceUrl": "https://sgsdeck.com/tactics/絕計折謀",
+      "status": "已核",
+      "note": "傳承自何氏。巴哈寫「絕技折謀」，本圖鑑依 sgsdeck 用「絕計折謀」。使用者確認 2026-11-08。兵演春秋同樣適用。使用者確認 2026-11-12"
+    },
+    {
+      "id": "taoyuan",
+      "name": "桃園結義",
+      "type": "指揮",
+      "source": "事件",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "每回合有20%→40%機率（受統率影響，每種效果獨立判定）：我軍魅力最高者治療我軍單體（受智力影響）；統率最高者對敵軍智力最低者造成謀略傷害（受統率影響）；武力最高者對敵軍統率最低者造成兵刃傷害。該傷害率受我軍累計溢出治療量影響，觸發後重置。",
+      "rank": "S",
+      "obtain": "事件",
+      "exchange": [
+        "liubei",
+        "guanyu",
+        "zhangfei"
+      ],
+      "sourceUrl": "https://sgsdeck.com/tactics/桃園結義",
+      "status": "已核",
+      "note": "事件兌換武將依巴哈攻略 https://forum.gamer.com.tw/C.php?bsn=36815&snA=11630 。整理站兌換欄未列武將名。使用者確認 2026-11-08。兵演春秋同樣適用。使用者確認 2026-11-12"
+    },
+    {
+      "id": "tuo-zhongzhi",
+      "name": "拓·眾志成城",
+      "type": "指揮",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法眾志成城",
+      "rank": "S",
+      "obtain": "拓印四選一",
+      "variant": "拓",
+      "scenarios": [
+        "hanyan"
+      ],
+      "sourceUrl": "https://sgsdeck.com/seasons/pk-s27",
+      "status": "已核",
+      "note": "巴哈攻略同列這項拓印。使用者確認 2026-11-08"
+    },
+    {
+      "id": "heng-e",
+      "name": "衡軛陣",
+      "type": "陣法",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "沒有對應原版。",
+      "rank": "S",
+      "obtain": "賽季商店",
+      "scenarios": [
+        "hanyan"
+      ],
+      "sourceUrl": "https://sgsdeck.com/seasons/pk-s27",
+      "status": "已核",
+      "note": "賽季商店新增陣法，沒有對應原版。巴哈攻略同列。使用者確認 2026-11-08"
+    },
+    {
+      "id": "zhuan-xingyi",
+      "name": "轉·形一陣",
+      "type": "陣法",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法形一陣",
+      "rank": "S",
+      "obtain": "賽季商店",
+      "variant": "轉",
+      "scenarios": [
+        "hanyan"
+      ],
+      "sourceUrl": "https://sgsdeck.com/seasons/pk-s27",
+      "status": "已核",
+      "note": "原戰法：形一陣。巴哈攻略同列。使用者確認 2026-11-08"
+    },
+    {
+      "id": "zhuan-weizhen",
+      "name": "轉·威震華夏",
+      "type": "主動",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法威震華夏",
+      "rank": "S",
+      "obtain": "賽季商店",
+      "variant": "轉",
+      "scenarios": [
+        "hanyan"
+      ],
+      "sourceUrl": "https://sgsdeck.com/seasons/pk-s27",
+      "status": "已核",
+      "note": "原戰法：威震華夏。巴哈攻略同列。使用者確認 2026-11-08"
+    },
+    {
+      "id": "tuo-jushi",
+      "name": "拓·聚石成金",
+      "type": "主動",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法聚石成金",
+      "rank": "S",
+      "obtain": "賽季商店",
+      "variant": "拓",
+      "scenarios": [
+        "hanyan"
+      ],
+      "sourceUrl": "https://sgsdeck.com/seasons/pk-s27",
+      "status": "已核",
+      "note": "原戰法：聚石成金。巴哈攻略同列。使用者確認 2026-11-08"
+    },
+    {
+      "id": "tuo-zhene",
+      "name": "拓·鎮扼防拒",
+      "type": "指揮",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法鎮扼防拒",
+      "rank": "S",
+      "obtain": "賽季商店",
+      "variant": "拓",
+      "scenarios": [
+        "hanyan"
+      ],
+      "sourceUrl": "https://sgsdeck.com/seasons/pk-s27",
+      "status": "已核",
+      "note": "原戰法：鎮扼防拒。巴哈攻略同列。使用者確認 2026-11-08"
+    },
+    {
+      "id": "zhuan-shizi",
+      "name": "轉·獅子奮迅",
+      "type": "主動",
+      "source": "賽季",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": true,
+      "desc": "對應原戰法獅子奮迅",
+      "rank": "S",
+      "obtain": "賽季商店",
+      "variant": "轉",
+      "scenarios": [
+        "hanyan"
+      ],
+      "sourceUrl": "https://sgsdeck.com/seasons/pk-s27",
+      "status": "已核",
+      "note": "原戰法：獅子奮迅。巴哈攻略同列。使用者確認 2026-11-08"
+    },
+    {
+      "id": "pojia",
+      "name": "破甲",
+      "type": "突擊",
+      "source": "傳承",
+      "from": [],
+      "troops": null,
+      "copies": 1,
+      "orange": false,
+      "desc": "普通攻擊之後，降低攻擊目標 9→18 點統率，持續 2 回合。",
+      "rank": "B",
+      "obtain": "傳承",
+      "sourceUrl": "https://sgsdeck.com/tactics/破甲",
+      "status": "待核",
+      "note": "B 級突擊傳承，發動率 100%，五兵種可用。效果依 sgsdeck 戰法頁（2026-10-27 更新）。傳承武將未列。圖鑑原以 S／A 為主，因兵演範本呂郭喬用到而補入。"
+    }
+  ]
+}
